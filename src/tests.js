@@ -215,7 +215,7 @@ function bindMiniTest() {
       <p><strong>Chaise contre le mur :</strong> ${chair} s — ${escapeHtml(LEVELS[chairScore - 1])}. ${chairText(chairScore)}</p>
       <p><strong>Gainage planche :</strong> ${plank} s — ${escapeHtml(LEVELS[plankScore - 1])}. ${plankText(plankScore)}</p>
       <p><strong>Niveau global de ce mini-test :</strong> ${escapeHtml(levelFromScore(overall))}.</p>
-      <p>Ce mini-test ne mesure pas le cœur ni la mobilité. Arrêtez en cas de douleur vive. Les tests complets, avec barèmes homme/femme, cardio et bilan, sont dans l’accès complet, à 20 € qu'une seule fois — accès à vie.</p>
+      <p>Ce mini-test ne mesure pas le cœur ni la mobilité. Arrêtez en cas de douleur vive. Les tests complets, avec barèmes homme/femme, cardio et bilan, sont dans l’accès complet. <a href="/acces.html">Voir l’offre</a>.</p>
       <p><a href="/test-force.html">Voir les tests de force</a> · <a href="/test-bilan-complet.html">Voir le bilan complet</a></p>
     `;
   });

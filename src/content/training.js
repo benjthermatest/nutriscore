@@ -46,7 +46,7 @@ export const trainingPages = [
         <a class="btn btn-secondary" href="/petits-exercices.html">Petits exercices faciles</a>
         <a class="btn btn-secondary" href="/tests-sportifs.html">Faire un mini-test gratuit</a>
       </div>
-      <p>Les tests de force, d’endurance et le bilan complet font partie de l’accès à 20 € qu'une seule fois — accès à vie. <a href="/test-force.html">Tests de force</a> · <a href="/test-endurance.html">Tests d’endurance</a> · <a href="/test-bilan-complet.html">Bilan complet</a>.</p>
+      <p>Les tests de force, d’endurance et le bilan complet font partie de l’accès complet. <a href="/test-force.html">Tests de force</a> · <a href="/test-endurance.html">Tests d’endurance</a> · <a href="/test-bilan-complet.html">Bilan complet</a>.</p>
       ${sources(`${cite("oms-ap", "OMS, 2020")}, ${cite("spf", "Santé publique France")}.`)}
     `,
   },

@@ -18,7 +18,7 @@ const nav = [
   ["/programmes.html", "Programmes", "paid"],
   ["/outils.html", "Outils", "paid"],
   ["/faq.html", "FAQ", "paid"],
-  ["/acces.html", "20 € qu'une seule fois — accès à vie", "offer"],
+  ["/acces.html", "Voir l’offre", "offer"],
 ];
 
 function paywall(page) {
@@ -35,9 +35,9 @@ function paywall(page) {
       <h2>Aperçu de cette page</h2>
       <p>${page.description}</p>
       <p>${detail}</p>
-      <p class="offer-line">20 € qu'une seule fois — accès à vie • Aucun abonnement</p>
+      <p class="offer-line">Accès à vie • Aucun abonnement</p>
       <div class="actions">
-        <button class="btn btn-primary pay-btn" type="button">Débloquer — 20 € qu'une seule fois — accès à vie</button>
+        <a class="btn btn-primary" href="/acces.html">Voir l’offre</a>
         <a class="btn btn-secondary" href="/compte.html">Créer un compte ou se connecter</a>
       </div>
       <p class="pay-message" role="status"></p>
@@ -69,7 +69,7 @@ function jsonLd(page) {
       })),
     });
   }
-  if (page.slug === "index" || page.slug === "acces") {
+  if (page.slug === "acces") {
     graph.push({
       "@type": "Product",
       name: "NutriSport — accès complet",
@@ -154,7 +154,7 @@ function layout(page, body) {
     <div class="footer-inner">
       <div>
         <strong>NutriSport</strong>
-        <p>Guide français de nutrition et de sport. Une partie est gratuite. L’accès complet coûte 20 € qu'une seule fois — accès à vie, sans abonnement.</p>
+        <p>Guide français de nutrition et de sport. Une partie est gratuite. L’accès complet ouvre tous les guides et l’espace coach, sans abonnement.</p>
       </div>
       <div>
         <p><a href="/apercu-exercices.html">Aperçu des exercices</a></p>
@@ -163,7 +163,7 @@ function layout(page, body) {
         <p><a href="/avertissement.html">Avertissement</a></p>
       </div>
       <div>
-        <p><a href="/acces.html">20 € qu'une seule fois — accès à vie</a></p>
+        <p><a href="/acces.html">Voir l’offre</a></p>
         <p><a href="/espace.html">Espace coach personnel</a></p>
         <p><a href="/compte.html">Compte</a></p>
         <p><a class="footer-quiet" href="/publicite">Publicité & Partenariats</a></p>

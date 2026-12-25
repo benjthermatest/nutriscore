@@ -4,7 +4,7 @@ export const OG_IMAGE = `${SITE_URL}/images/hero-nutrition-sport.jpg`;
 const seo = {
   index: {
     title: "NutriSport — Guide de santé générale, nutrition et sport",
-    description: "Guide de santé générale, nutrition et sport : repas, vitamines, digestion, exercices, mal de dos, posture et sommeil. Accès complet à 20 € qu'une seule fois — accès à vie.",
+    description: "Guide de santé générale, nutrition et sport : repas, vitamines, digestion, exercices, mal de dos, posture et sommeil. Une partie gratuite, et un accès complet à découvrir.",
   },
   nutrition: {
     title: "Nutrition sportive : bases, protéines et macronutriments",
@@ -220,19 +220,19 @@ const seo = {
   },
   "tests-sportifs": {
     title: "Tests sportifs à la maison : chaise, planche et auto-évaluation | NutriSport",
-    description: "Aperçu gratuit des tests sportifs chez soi : sécurité, échauffement, mini-test chaise contre le mur et gainage planche. Tests complets à 20 € qu'une seule fois — accès à vie.",
+    description: "Aperçu gratuit des tests sportifs chez soi : sécurité, échauffement, mini-test chaise contre le mur et gainage planche. Tests complets dans l’accès à vie.",
   },
   "test-force": {
     title: "Tests de force à la maison : pompes, squats, chaise et gainage | NutriSport",
-    description: "Protocoles et barèmes des tests de force sans matériel : pompes, squats en 1 minute, chaise contre le mur et planche. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+    description: "Protocoles et barèmes des tests de force sans matériel : pompes, squats en 1 minute, chaise contre le mur et planche. Inclus dans l’accès à vie.",
   },
   "test-endurance": {
     title: "Tests d’endurance : Ruffier-Dickson, marche 6 minutes et Cooper | NutriSport",
-    description: "Tests cardio accessibles : calculateur Ruffier-Dickson, marche de 6 minutes, Cooper et demi-Cooper. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+    description: "Tests cardio accessibles : calculateur Ruffier-Dickson, marche de 6 minutes, Cooper et demi-Cooper. Inclus dans l’accès à vie.",
   },
   "test-bilan-complet": {
     title: "Bilan sportif complet : calculateur de niveau force, cardio et mobilité | NutriSport",
-    description: "Calculateur de bilan sportif : profil par domaine, points forts, axes prioritaires et suivi. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+    description: "Calculateur de bilan sportif : profil par domaine, points forts, axes prioritaires et suivi. Inclus dans l’accès à vie.",
   },
 };
 
@@ -270,6 +270,6 @@ export const HOME_FAQ = [
   },
   {
     question: "L’accès complet est-il un abonnement ?",
-    answer: "Non. L’accès complet coûte 20 € qu'une seule fois — accès à vie. Il n’y a pas d’abonnement.",
+    answer: "Non. L’accès complet se découvre sur la page d’offre. Il n’y a pas d’abonnement.",
   },
 ];
