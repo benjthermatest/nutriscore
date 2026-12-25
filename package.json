@@ -1,0 +1,21 @@
+{
+  "name": "nutrisport",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "diagrams": "node scripts/diagrams.mjs",
+    "pages": "node scripts/render.mjs",
+    "dev": "npm run diagrams && npm run pages && vite",
+    "build": "npm run diagrams && npm run pages && vite build && node scripts/migrate.mjs",
+    "preview": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "vite": "^6.0.7"
+  }
+}

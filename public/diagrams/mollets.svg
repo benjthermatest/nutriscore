@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Mollets : monter sur la pointe des pieds, redescendre lentement">
+  <rect width="640" height="300" fill="#efe0c8"/>
+  
+    <g transform="translate(0,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Départ</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><path d="M62,198 L66,158 L78,108 L90,158 L96,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,46 L78,108" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52,112 L58,78 L78,46 L98,78 L104,112" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="28" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  
+    <g transform="translate(320,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Arrivée</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><ellipse cx="78" cy="160" rx="16" ry="14" fill="#f2c6b8" opacity="0.95"/><path d="M62,186 L66,146 L78,96 L90,146 L96,186" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,34 L78,96" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M52,100 L58,66 L78,34 L98,66 L104,100" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="16" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1c3d3a">Mollets : monter sur la pointe des pieds, redescendre lentement</text>
+</svg>

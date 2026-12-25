@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Tirage élastique : coudes vers l’arrière, omoplates serrées">
+  <rect width="640" height="300" fill="#efe0c8"/>
+  
+    <g transform="translate(0,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Départ</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><ellipse cx="76" cy="78" rx="16" ry="12" fill="#f2c6b8" opacity="0.95"/><path d="M64,198 L68,156 L78,116 L90,156 L96,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M74,54 L78,116" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M48,70 L58,78 L74,54 L96,78 L118,70" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="36" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  
+    <g transform="translate(320,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Arrivée</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><ellipse cx="76" cy="78" rx="16" ry="12" fill="#f2c6b8" opacity="0.95"/><path d="M64,198 L68,156 L78,116 L90,156 L96,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M74,54 L78,116" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M62,78 L48,86 L74,54 L104,86 L92,78" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="70" cy="36" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1c3d3a">Tirage élastique : coudes vers l’arrière, omoplates serrées</text>
+</svg>

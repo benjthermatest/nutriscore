@@ -1,0 +1,20 @@
+export const FREE_SLUGS = new Set([
+  "index",
+  "nutrition",
+  "exercices",
+  "apercu-exercices",
+  "trois-reperes",
+  "sources",
+  "avertissement",
+  "compte",
+  "acces",
+  "paiement-succes",
+  "paiement-annule",
+  "publicite",
+  "mal-de-dos",
+  "sommeil",
+]);
+
+export function isFree(slug) {
+  return FREE_SLUGS.has(slug);
+}
