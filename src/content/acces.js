@@ -13,6 +13,7 @@ export const FREE_SLUGS = new Set([
   "publicite",
   "mal-de-dos",
   "sommeil",
+  "tests-sportifs",
 ]);
 
 export function isFree(slug) {

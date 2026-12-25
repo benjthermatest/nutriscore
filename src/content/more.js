@@ -78,6 +78,7 @@ export const morePages = [
       <p class="kicker">Outils</p>
       <h1>Calculateur et choix du profil</h1>
       <p>Ces outils fonctionnent dans votre navigateur. Ils ne enregistrent rien. Le calculateur estime le métabolisme de repos avec l’équation de Mifflin-St Jeor, puis une dépense et une répartition des macros. ${cite("mifflin", "Mifflin et al., 1990")}</p>
+      <p>Pour situer votre niveau sportif, le <a href="/test-bilan-complet.html">bilan sportif complet</a> rassemble force, cardio et mobilité. L’aperçu gratuit est sur la page <a href="/tests-sportifs.html">tests sportifs</a>. Ces pages font partie de l’accès à 20 € qu'une seule fois — accès à vie, sauf l’aperçu et le mini-test.</p>
       <section class="tool" aria-labelledby="calc-title">
         <h2 id="calc-title">Calculateur de calories et de macros</h2>
         <form id="calc-form" class="form-grid">
@@ -278,6 +279,10 @@ export const morePages = [
         <li id="anses-vitc"><a href="https://www.anses.fr/fr/article/vitamine-c">Anses. Vitamine C.</a></li>
         <li id="anses-fer"><a href="https://www.anses.fr/fr/article/savoir-fer">Anses. Tout savoir sur le fer.</a></li>
         <li id="ue-etiquetage"><a href="https://eur-lex.europa.eu/legal-content/FR/TXT/?uri=CELEX:32011R1169">Règlement (UE) n° 1169/2011. Liste des ingrédients par ordre décroissant de poids.</a></li>
+        <li id="ruffier"><a href="https://www.irbms.com/test-de-ruffier-dickson/">IRBMS. Test de Ruffier-Dickson : protocole, formules et barèmes.</a></li>
+        <li id="marche-6"><a href="https://pubmed.ncbi.nlm.nih.gov/9817683/">Enright et Sherrill, 1998. Reference equations for the six-minute walk in healthy adults.</a></li>
+        <li id="ats-marche"><a href="https://erj.ersjournals.com/content/44/6/1428">ATS / ERS, 2014. Field walking tests in chronic respiratory disease.</a></li>
+        <li id="cooper"><a href="https://pubmed.ncbi.nlm.nih.gov/5632183/">Cooper, 1968. A means of assessing maximal oxygen intake. JAMA.</a></li>
       </ol>
     `,
   },

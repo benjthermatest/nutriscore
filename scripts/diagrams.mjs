@@ -398,6 +398,42 @@ diagram("chat-vache", {
   highlight: [96, 128, 22, 12],
 }, "Chat-vache : le dos s’arrondit puis se creuse doucement, à quatre pattes");
 
+diagram("pompe-genoux", {
+  head: [36, 128], neck: [54, 134], hip: [118, 142],
+  lElbow: [62, 158], rElbow: [70, 164], lHand: [58, 188], rHand: [78, 188],
+  lKnee: [148, 188], rKnee: [158, 188], lFoot: [178, 168], rFoot: [188, 164],
+  highlight: [86, 136, 22, 12],
+}, {
+  head: [40, 156], neck: [58, 162], hip: [122, 168],
+  lElbow: [48, 172], rElbow: [78, 176], lHand: [58, 188], rHand: [78, 188],
+  lKnee: [150, 188], rKnee: [160, 188], lFoot: [180, 168], rFoot: [190, 164],
+  highlight: [90, 164, 22, 12],
+}, "Pompes sur les genoux : corps aligné des genoux à la tête");
+
+diagram("course", {
+  head: [68, 28], neck: [72, 46], hip: [80, 108],
+  lElbow: [52, 70], rElbow: [100, 78], lHand: [40, 92], rHand: [118, 108],
+  lKnee: [52, 148], rKnee: [108, 142], lFoot: [36, 188], rFoot: [128, 168],
+  highlight: [80, 88, 16, 14],
+}, {
+  head: [88, 28], neck: [84, 46], hip: [76, 108],
+  lElbow: [56, 78], rElbow: [104, 70], lHand: [40, 108], rHand: [120, 92],
+  lKnee: [48, 142], rKnee: [104, 148], lFoot: [28, 168], rFoot: [120, 188],
+  highlight: [80, 88, 16, 14],
+}, "Course : buste droit, foulée régulière, regard devant");
+
+diagram("ruffier", {
+  head: [78, 28], neck: [78, 46], hip: [78, 108],
+  lElbow: [52, 70], rElbow: [104, 70], lHand: [48, 58], rHand: [108, 58],
+  lKnee: [66, 158], rKnee: [90, 158], lFoot: [62, 198], rFoot: [96, 198],
+  highlight: [78, 88, 16, 12],
+}, {
+  head: [62, 62], neck: [70, 80], hip: [104, 128],
+  lElbow: [48, 92], rElbow: [58, 88], lHand: [28, 86], rHand: [36, 82],
+  lKnee: [72, 162], rKnee: [80, 164], lFoot: [78, 198], rFoot: [96, 198],
+  highlight: [78, 148, 16, 14],
+}, "Ruffier : 30 flexions en 45 secondes, puis prise du pouls");
+
 diagram("posture-assise", {
   head: [92, 48], neck: [86, 66], hip: [78, 128],
   lElbow: [70, 96], rElbow: [108, 96], lHand: [78, 128], rHand: [118, 128],

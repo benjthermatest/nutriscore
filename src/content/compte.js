@@ -44,7 +44,7 @@ export const accountPages = [
     slug: "espace",
     title: "Mon espace",
     section: "Espace personnel",
-    description: "Profil, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité et du sommeil.",
+    description: "Profil, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs.",
     body: `
       <p class="kicker">Espace personnel</p>
       <h1>Mon espace</h1>

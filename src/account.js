@@ -137,7 +137,7 @@ function dashboardView(dashboard, name) {
     </section>`;
 }
 
-function trackingView(weights, sessions, mobility, sleep) {
+function trackingView(weights, sessions, mobility, sleep, fitness) {
   const today = new Date().toISOString().slice(0, 10);
   const zones = { lombaires: "Lombaires", nuque: "Nuque", "haut-du-dos": "Haut du dos", general: "Ensemble du dos" };
   const sleepHours = sleep.map((row) => Number(row.hours)).filter((value) => Number.isFinite(value));
@@ -217,6 +217,9 @@ function trackingView(weights, sessions, mobility, sleep) {
       </form>
       <ul class="log-list">${sleep.map((row) => `<li>${escapeHtml(String(row.logged_on).slice(0, 10))} : ${escapeHtml(row.bedtime)} → ${escapeHtml(row.wake_time)}, ${escapeHtml(row.hours)} h, qualité ${escapeHtml(row.quality)}/5</li>`).join("") || "<li>Aucune nuit enregistrée.</li>"}</ul>
       ${average ? `<p>Moyenne des nuits notées : ${escapeHtml(average)} h.</p>` : ""}
+      <h3>Bilans sportifs</h3>
+      <p>Les bilans se calculent sur la page <a href="/test-bilan-complet.html">bilan sportif complet</a>. Un nouvel essai tous les 30 jours suffit pour voir une tendance.</p>
+      <ul class="log-list">${(fitness || []).map((row) => `<li>${escapeHtml(String(row.logged_on).slice(0, 10))} : force ${escapeHtml(row.force_level)}, cardio ${escapeHtml(row.cardio_level)}, mobilité ${escapeHtml(row.mobility_level)} — ${escapeHtml(row.overall)}</li>`).join("") || "<li>Aucun bilan sportif enregistré.</li>"}</ul>
       <p id="track-message" role="status"></p>
     </section>`;
 }
@@ -232,7 +235,7 @@ async function renderEspace() {
       <p>Connecté avec ${escapeHtml(data.email)}. <button class="btn btn-secondary" id="logout-btn" type="button">Se déconnecter</button></p>
       ${profileForm(data.profile || {})}
       ${dashboardView(data.dashboard, data.profile?.display_name)}
-      ${trackingView(data.weights || [], data.sessions || [], data.mobility || [], data.sleep || [])}
+      ${trackingView(data.weights || [], data.sessions || [], data.mobility || [], data.sleep || [], data.fitness || [])}
     `;
     document.querySelector("#logout-btn").addEventListener("click", async () => {
       await api("/api/logout", { method: "POST", body: "{}" });

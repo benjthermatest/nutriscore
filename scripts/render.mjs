@@ -10,6 +10,7 @@ const nav = [
   ["/", "Accueil", "free"],
   ["/nutrition.html", "Nutrition", "free"],
   ["/exercices.html", "Exercices", "free"],
+  ["/tests-sportifs.html", "Tests", "free"],
   ["/mal-de-dos.html", "Dos", "free"],
   ["/sommeil.html", "Sommeil", "free"],
   ["/trois-reperes.html", "3 repères", "free"],
@@ -157,6 +158,7 @@ function layout(page, body) {
       </div>
       <div>
         <p><a href="/apercu-exercices.html">Aperçu des exercices</a></p>
+        <p><a href="/tests-sportifs.html">Tests sportifs</a></p>
         <p><a href="/sources.html">Sources</a></p>
         <p><a href="/avertissement.html">Avertissement</a></p>
       </div>
@@ -173,6 +175,7 @@ function layout(page, body) {
       <a href="/seche.html">Sèche et perte de poids</a>
       <a href="/profil-obesite.html">Obésité et reprise en douceur</a>
       <a href="/petits-exercices.html">Exercices maison sans matériel</a>
+      <a href="/tests-sportifs.html">Tests sportifs à la maison</a>
       <a href="/outils.html">Protéines et calories</a>
       <a href="/aliments.html">Rééquilibrage alimentaire</a>
       <a href="/mal-de-dos.html">Mal de dos et posture</a>
