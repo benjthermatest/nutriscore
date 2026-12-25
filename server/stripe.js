@@ -46,6 +46,7 @@ export async function createCheckout(userId, request) {
     "line_items[0][price_data][currency]": "eur",
     "line_items[0][price_data][unit_amount]": "2000",
     "line_items[0][price_data][product_data][name]": "NutriSport — 20 € qu'une seule fois — accès à vie (guides + espace coach personnel)",
+    "managed_payments[enabled]": "false",
   });
 }
 
