@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /espace.html
+Disallow: /paiement/
+Disallow: /paiement-succes.html
+Disallow: /paiement-annule.html
+Sitemap: https://nutrition-sport.apps.grok.bot/sitemap.xml

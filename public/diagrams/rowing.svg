@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Rowing : tirer le coude vers la hanche, dos stable">
+  <rect width="640" height="300" fill="#efe0c8"/>
+  
+    <g transform="translate(0,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Départ</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><ellipse cx="96" cy="108" rx="18" ry="12" fill="#f2c6b8" opacity="0.95"/><path d="M92,198 L100,160 L108,118 L124,160 L132,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,88 L108,118" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M86,168 L78,120 L70,88 L92,124 L104,168" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="70" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  
+    <g transform="translate(320,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Arrivée</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><ellipse cx="92" cy="104" rx="20" ry="12" fill="#f2c6b8" opacity="0.95"/><path d="M92,198 L100,160 L108,118 L124,160 L132,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,88 L108,118" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,128 L62,108 L70,88 L108,100 L96,122" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="58" cy="70" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1c3d3a">Rowing : tirer le coude vers la hanche, dos stable</text>
+</svg>

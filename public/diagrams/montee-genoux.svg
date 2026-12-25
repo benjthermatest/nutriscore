@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Montées de genoux : rythme régulier, appui léger">
+  <rect width="640" height="300" fill="#efe0c8"/>
+  
+    <g transform="translate(0,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Départ</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><path d="M58,198 L62,150 L78,108 L96,128 L108,150" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,46 L78,108" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M48,104 L56,74 L78,46 L100,78 L112,108" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="28" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  
+    <g transform="translate(320,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Arrivée</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)"><path d="M48,150 L58,128 L78,108 L96,150 L100,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,46 L78,108" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M44,108 L54,78 L78,46 L102,72 L114,100" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="28" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1c3d3a">Montées de genoux : rythme régulier, appui léger</text>
+</svg>
