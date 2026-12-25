@@ -13,6 +13,7 @@ const nav = [
   ["/tests-sportifs.html", "Tests", "free"],
   ["/mal-de-dos.html", "Dos", "free"],
   ["/sommeil.html", "Sommeil", "free"],
+  ["/yoga.html", "Yoga", "free"],
   ["/trois-reperes.html", "3 repères", "free"],
   ["/bibliotheque.html", "Bibliothèque", "paid"],
   ["/programmes.html", "Programmes", "paid"],
@@ -146,7 +147,7 @@ function layout(page, body) {
     </div>
   </header>
   <main id="contenu">
-    <div class="wrap" ${page.access === "paid" ? `data-paid-slug="${page.slug}"` : ""}>
+    <div class="wrap" ${page.access === "paid" && page.slug !== "espace" ? `data-paid-slug="${page.slug}"` : ""}>
       ${body}
     </div>
   </main>
@@ -180,6 +181,7 @@ function layout(page, body) {
       <a href="/aliments.html">Rééquilibrage alimentaire</a>
       <a href="/mal-de-dos.html">Mal de dos et posture</a>
       <a href="/sommeil.html">Sommeil et récupération</a>
+      <a href="/yoga.html">Yoga débutant à la maison</a>
       <a href="/nutrition-generale.html">Nutrition générale</a>
     </nav>
   </footer>
@@ -198,7 +200,7 @@ for (const page of pages) {
   const paidPage = page.access === "paid";
   if (paidPage && page.slug !== "espace") paid[page.slug] = page.body;
   const body = page.slug === "espace"
-    ? `${paywall(page)}<div id="espace-root" hidden></div>`
+    ? page.body
     : paidPage ? paywall(page) : page.body;
   writeFileSync(join(root, file), layout(page, body));
   if (page.slug === "paiement-succes") {

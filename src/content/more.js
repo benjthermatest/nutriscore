@@ -283,6 +283,8 @@ export const morePages = [
         <li id="marche-6"><a href="https://pubmed.ncbi.nlm.nih.gov/9817683/">Enright et Sherrill, 1998. Reference equations for the six-minute walk in healthy adults.</a></li>
         <li id="ats-marche"><a href="https://erj.ersjournals.com/content/44/6/1428">ATS / ERS, 2014. Field walking tests in chronic respiratory disease.</a></li>
         <li id="cooper"><a href="https://pubmed.ncbi.nlm.nih.gov/5632183/">Cooper, 1968. A means of assessing maximal oxygen intake. JAMA.</a></li>
+        <li id="nccih-yoga"><a href="https://www.nccih.nih.gov/health/yoga-effectiveness-and-safety">NCCIH. Yoga: Effectiveness and Safety.</a></li>
+        <li id="has-yoga-dos"><a href="https://www.has-sante.fr/upload/docs/application/pdf/2024-04/synthese_aps_lombalgie_commune_chronique.pdf">HAS, 2024. Lombalgie commune chronique et activité physique, dont les activités corps-esprit comme le yoga.</a></li>
       </ol>
     `,
   },

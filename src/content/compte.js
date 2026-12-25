@@ -7,7 +7,7 @@ export const accountPages = [
     body: `
       <p class="kicker">Espace personnel</p>
       <h1>Votre espace, si vous le souhaitez</h1>
-      <p>Les pages gratuites restent ouvertes sans compte. Le compte sert à payer l’accès complet, puis à ouvrir l’espace coach personnel. Le mot de passe est haché. Il n’est jamais affiché.</p>
+      <p>Les pages gratuites restent ouvertes sans compte. Un compte ouvre l’espace personnel : orientation yoga et bien-être, puis, avec l’accès complet, le coaching nutrition, sport et le suivi. Le mot de passe est haché. Il n’est jamais affiché.</p>
       <p class="offer-line">Accès à vie • Aucun abonnement</p>
       <p><a href="/acces.html">Voir l’offre</a></p>
       <div class="grid cols-2">
@@ -45,11 +45,11 @@ export const accountPages = [
     slug: "espace",
     title: "Mon espace",
     section: "Espace personnel",
-    description: "Profil, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs.",
+    description: "Profil, orientation yoga, assistance bien-être, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs.",
     body: `
       <p class="kicker">Espace personnel</p>
       <h1>Mon espace</h1>
-      <div class="callout"><strong>Rappel médical.</strong> Le tableau de bord estime des besoins. Il ne remplace pas un médecin, surtout en cas d’obésité, de maladie, de grossesse, de trouble alimentaire ou d’objectif de poids important.</div>
+      <div class="callout"><strong>Rappel médical.</strong> Les orientations et, avec l’accès complet, le tableau de bord restent informatifs. Ils ne remplacent pas un médecin, surtout en cas d’obésité, de maladie, de grossesse, de trouble alimentaire, de douleur aiguë ou d’objectif de poids important.</div>
       <div id="espace-root">
         <p>Chargement de votre espace…</p>
       </div>

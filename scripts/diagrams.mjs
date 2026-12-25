@@ -446,4 +446,129 @@ diagram("posture-assise", {
   highlight: [78, 84, 14, 14],
 }, "Posture assise : tête au-dessus du bassin, pieds au sol");
 
+diagram("yoga-enfant", {
+  head: [70, 42], neck: [72, 60], hip: [78, 118],
+  lElbow: [54, 92], rElbow: [92, 92], lHand: [50, 124], rHand: [98, 124],
+  lKnee: [62, 188], rKnee: [86, 188], lFoot: [122, 188], rFoot: [146, 188],
+}, {
+  head: [46, 176], neck: [62, 168], hip: [132, 150],
+  lElbow: [50, 182], rElbow: [70, 184], lHand: [28, 188], rHand: [40, 188],
+  lKnee: [150, 188], rKnee: [164, 188], lFoot: [178, 188], rFoot: [190, 188],
+  highlight: [132, 150, 16, 12],
+}, "Posture de l’enfant : à genoux, puis s’asseoir vers les talons, front vers le sol", {
+  start: `<circle cx="62" cy="188" r="5" fill="#1c3d3a"/><circle cx="86" cy="188" r="5" fill="#1c3d3a"/>`,
+  end: `<circle cx="156" cy="188" r="5" fill="#1c3d3a"/><circle cx="170" cy="188" r="5" fill="#1c3d3a"/>`,
+});
+
+diagram("yoga-chien", {
+  head: [40, 108], neck: [56, 116], hip: [128, 120],
+  lElbow: [60, 148], rElbow: [72, 152], lHand: [56, 188], rHand: [80, 188],
+  lKnee: [148, 168], rKnee: [160, 170], lFoot: [168, 188], rFoot: [182, 188],
+}, {
+  head: [50, 150], neck: [64, 132], hip: [120, 72],
+  lElbow: [54, 158], rElbow: [72, 156], lHand: [44, 188], rHand: [80, 188],
+  lKnee: [150, 128], rKnee: [160, 132], lFoot: [170, 188], rFoot: [182, 188],
+  highlight: [120, 84, 16, 14],
+}, "Chien tête en bas adapté : à quatre pattes, puis hanches hautes, genoux souples");
+
+diagram("yoga-savasana", {
+  head: [34, 176], neck: [52, 180], hip: [112, 184],
+  lElbow: [68, 168], rElbow: [68, 196], lHand: [92, 164], rHand: [92, 200],
+  lKnee: [148, 176], rKnee: [148, 192], lFoot: [186, 174], rFoot: [186, 194],
+}, {
+  head: [34, 176], neck: [52, 180], hip: [112, 184],
+  lElbow: [64, 160], rElbow: [64, 204], lHand: [90, 152], rHand: [90, 210],
+  lKnee: [148, 174], rKnee: [148, 194], lFoot: [186, 170], rFoot: [186, 198],
+  highlight: [112, 184, 20, 12],
+}, "Savasana : allongé sur le dos, bras un peu écartés, respiration calme");
+
+diagram("yoga-torsion", {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [60, 96], rElbow: [96, 96], lHand: [70, 128], rHand: [108, 128],
+  lKnee: [100, 158], rKnee: [118, 158], lFoot: [104, 198], rFoot: [126, 198],
+}, {
+  head: [92, 52], neck: [86, 70], hip: [78, 128],
+  lElbow: [58, 100], rElbow: [112, 88], lHand: [48, 128], rHand: [128, 78],
+  lKnee: [100, 158], rKnee: [124, 150], lFoot: [104, 198], rFoot: [140, 188],
+  highlight: [86, 92, 16, 14],
+}, "Torsion douce assise : grandir d’abord, tourner ensuite, sans forcer");
+
+diagram("yoga-respiration", {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [58, 96], rElbow: [98, 96], lHand: [70, 118], rHand: [86, 118],
+  lKnee: [100, 158], rKnee: [118, 158], lFoot: [104, 198], rFoot: [126, 198],
+  highlight: [78, 112, 12, 10],
+}, {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [52, 100], rElbow: [104, 100], lHand: [62, 118], rHand: [94, 118],
+  lKnee: [100, 158], rKnee: [118, 158], lFoot: [104, 198], rFoot: [126, 198],
+  highlight: [78, 116, 22, 16],
+}, "Respiration abdominale : assis, le ventre se gonfle à l’inspire", { start: chair, end: chair });
+
+diagram("yoga-montagne", stand, {
+  head: [78, 24], neck: [78, 42], hip: [78, 108],
+  lElbow: [58, 74], rElbow: [98, 74], lHand: [54, 108], rHand: [102, 108],
+  lKnee: [66, 158], rKnee: [90, 158], lFoot: [62, 198], rFoot: [96, 198],
+  highlight: [78, 70, 16, 18],
+}, "Montagne : pieds ancrés, tête au-dessus du bassin, épaules basses");
+
+diagram("yoga-guerrier", {
+  head: [78, 28], neck: [78, 46], hip: [78, 112],
+  lElbow: [58, 78], rElbow: [98, 78], lHand: [52, 112], rHand: [104, 112],
+  lKnee: [66, 158], rKnee: [90, 158], lFoot: [62, 198], rFoot: [96, 198],
+}, {
+  head: [78, 28], neck: [78, 48], hip: [82, 118],
+  lElbow: [52, 36], rElbow: [104, 36], lHand: [48, 12], rHand: [108, 12],
+  lKnee: [52, 158], rKnee: [124, 168], lFoot: [40, 198], rFoot: [146, 198],
+  highlight: [70, 150, 16, 14],
+}, "Guerrier adapté : fente courte, genou avant stable, bras selon le confort");
+
+diagram("yoga-sphinx", {
+  head: [42, 148], neck: [58, 156], hip: [128, 168],
+  lElbow: [62, 176], rElbow: [74, 178], lHand: [70, 188], rHand: [86, 188],
+  lKnee: [160, 176], rKnee: [172, 176], lFoot: [196, 176], rFoot: [208, 176],
+}, {
+  head: [48, 118], neck: [62, 132], hip: [128, 168],
+  lElbow: [58, 168], rElbow: [70, 172], lHand: [52, 188], rHand: [78, 188],
+  lKnee: [160, 176], rKnee: [172, 176], lFoot: [196, 176], rFoot: [208, 176],
+  highlight: [96, 148, 18, 12],
+}, "Sphinx : avant-bras au sol, poitrine ouverte, bas du dos sans pincement");
+
+diagram("yoga-papillon", {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [58, 96], rElbow: [98, 96], lHand: [70, 128], rHand: [86, 128],
+  lKnee: [48, 158], rKnee: [108, 158], lFoot: [70, 178], rFoot: [86, 178],
+}, {
+  head: [78, 56], neck: [78, 74], hip: [78, 132],
+  lElbow: [52, 108], rElbow: [104, 108], lHand: [64, 148], rHand: [92, 148],
+  lKnee: [36, 162], rKnee: [120, 162], lFoot: [70, 178], rFoot: [86, 178],
+  highlight: [78, 148, 22, 12],
+}, "Papillon : plantes de pieds jointes, dos long, genoux qui descendent sans forcer");
+
+diagram("yoga-jambes-mur", {
+  head: [36, 168], neck: [54, 172], hip: [118, 176],
+  lElbow: [62, 160], rElbow: [78, 184], lHand: [78, 156], rHand: [94, 188],
+  lKnee: [150, 176], rKnee: [162, 176], lFoot: [188, 176], rFoot: [198, 176],
+}, {
+  head: [36, 168], neck: [54, 172], hip: [108, 176],
+  lElbow: [62, 160], rElbow: [78, 184], lHand: [78, 156], rHand: [94, 188],
+  lKnee: [128, 118], rKnee: [140, 118], lFoot: [132, 62], rFoot: [144, 62],
+  highlight: [128, 118, 14, 16],
+}, "Jambes au mur : bassin proche du mur, jambes posées, respiration lente", {
+  start: `<rect x="188" y="20" width="12" height="188" rx="2" fill="#b08968"/>`,
+  end: `<rect x="148" y="20" width="12" height="188" rx="2" fill="#b08968"/>`,
+});
+
+diagram("yoga-coherence", {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [60, 96], rElbow: [96, 96], lHand: [70, 128], rHand: [108, 128],
+  lKnee: [100, 158], rKnee: [118, 158], lFoot: [104, 198], rFoot: [126, 198],
+  highlight: [78, 86, 12, 10],
+}, {
+  head: [78, 48], neck: [78, 66], hip: [78, 128],
+  lElbow: [60, 96], rElbow: [96, 96], lHand: [70, 128], rHand: [108, 128],
+  lKnee: [100, 158], rKnee: [118, 158], lFoot: [104, 198], rFoot: [126, 198],
+  highlight: [78, 90, 20, 14],
+}, "Cohérence cardiaque : assis, inspire 5 secondes, expire 5 secondes", { start: chair, end: chair });
+
 console.log("diagrams written");

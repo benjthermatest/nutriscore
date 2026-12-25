@@ -38,11 +38,6 @@ if (paidRoot) {
     .then((response) => (response.ok ? response.json() : null))
     .then(async (me) => {
       if (!me?.has_paid) return;
-      if (slug === "espace") {
-        paidRoot.innerHTML = `<p class="kicker">Espace coach personnel</p><h1>Mon espace</h1><div id="espace-root"><p>Chargement de votre espace…</p></div>`;
-        document.dispatchEvent(new Event("nutrisport:content"));
-        return;
-      }
       const response = await fetch(`/api/content?slug=${encodeURIComponent(slug)}`, { credentials: "same-origin" });
       if (!response.ok) return;
       const data = await response.json();

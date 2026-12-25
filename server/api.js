@@ -250,6 +250,11 @@ export async function handleApi(request) {
       ? (await sql("select logged_on::text as logged_on, force_level, cardio_level, mobility_level, overall, push_variant, push_reps, plank_sec, chair_sec, cardio_type, cardio_value, mobility from fitness_tests where user_id = $1 order by logged_on desc limit 24", [user.id]))
         .map((row) => ({ ...row, logged_on: day(row.logged_on) }))
       : [];
+    const yogaProfiles = await sql("select yoga_goal, yoga_level, yoga_body, sensitive, minutes from yoga_profiles where user_id = $1", [user.id]);
+    const yogaLogs = paid
+      ? (await sql("select logged_on::text as logged_on, title, minutes, feeling, note from yoga_logs where user_id = $1 order by logged_on desc limit 30", [user.id]))
+        .map((row) => ({ ...row, logged_on: day(row.logged_on) }))
+      : [];
     return json(200, {
       email: user.email,
       has_paid: paid,
@@ -261,7 +266,58 @@ export async function handleApi(request) {
       mobility,
       sleep,
       fitness,
+      yoga_profile: yogaProfiles[0] || null,
+      yoga_logs: yogaLogs,
     });
+  }
+
+  if (url.pathname === "/api/yoga-profile" && request.method === "PUT") {
+    if (!user) return json(401, { error: "Non connecté." });
+    const body = await readJson(request);
+    const yogaGoal = ["debuter", "dos", "sommeil", "souplesse", "stress"].includes(body.yoga_goal) ? body.yoga_goal : "";
+    const yogaLevel = ["grand_debutant", "debutant", "intermediaire", "reprise"].includes(body.yoga_level) ? body.yoga_level : "";
+    const yogaBody = ["standard", "raide", "surpoids", "senior"].includes(body.yoga_body) ? body.yoga_body : "";
+    const minutes = Number(body.minutes);
+    const allowedZones = new Set(["aucune", "dos", "nuque", "epaules", "genoux", "stress", "sommeil"]);
+    const sensitive = String(body.sensitive || "aucune")
+      .split(",")
+      .map((item) => item.trim())
+      .filter((item) => allowedZones.has(item));
+    if (!yogaGoal || !yogaLevel || !yogaBody || ![10, 15, 20, 30, 45].includes(minutes) || !sensitive.length) {
+      return json(400, { error: "Orientation yoga incomplète." });
+    }
+    await sql(
+      `insert into yoga_profiles (user_id, yoga_goal, yoga_level, yoga_body, sensitive, minutes, updated_at)
+       values ($1, $2, $3, $4, $5, $6, now())
+       on conflict (user_id) do update set
+         yoga_goal = excluded.yoga_goal,
+         yoga_level = excluded.yoga_level,
+         yoga_body = excluded.yoga_body,
+         sensitive = excluded.sensitive,
+         minutes = excluded.minutes,
+         updated_at = now()`,
+      [user.id, yogaGoal, yogaLevel, yogaBody, sensitive.join(","), minutes],
+    );
+    return json(200, { ok: true });
+  }
+
+  if (url.pathname === "/api/yoga-logs" && request.method === "POST") {
+    if (!user) return json(401, { error: "Non connecté." });
+    if (!user.has_paid) return json(402, { error: "Le suivi des séances yoga fait partie de l’accès complet." });
+    const body = await readJson(request);
+    const title = String(body.title || "").trim().slice(0, 80);
+    const loggedOn = String(body.logged_on || "").slice(0, 10);
+    const minutes = body.minutes === "" || body.minutes == null ? null : Number(body.minutes);
+    const feeling = body.feeling === "" || body.feeling == null ? null : Number(body.feeling);
+    const note = String(body.note || "").trim().slice(0, 200);
+    if (!title || !/^\d{4}-\d{2}-\d{2}$/.test(loggedOn) || (minutes != null && (!Number.isFinite(minutes) || minutes < 1 || minutes > 180)) || (feeling != null && (!Number.isInteger(feeling) || feeling < 1 || feeling > 5))) {
+      return json(400, { error: "Séance yoga invalide." });
+    }
+    await sql(
+      "insert into yoga_logs (id, user_id, logged_on, title, minutes, feeling, note) values ($1, $2, $3, $4, $5, $6, $7)",
+      [randomUUID(), user.id, loggedOn, title, minutes, feeling, note],
+    );
+    return json(200, { ok: true });
   }
 
   if (url.pathname === "/api/content" && request.method === "GET") {

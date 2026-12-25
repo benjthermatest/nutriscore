@@ -36,6 +36,7 @@ export const homePages = [
               <li><a href="/#astuces">Astuces alimentaires rapides</a></li>
               <li><a href="/mal-de-dos.html">Mal de dos, posture et test de mobilité</a></li>
               <li><a href="/sommeil.html">Sommeil, récupération et cycles de sommeil</a></li>
+              <li><a href="/yoga.html">Yoga débutant à la maison, respiration et postures</a></li>
               <li><a href="/tests-sportifs.html">Tests sportifs à la maison, mini-test gratuit</a></li>
               <li><a href="/avertissement.html">Avertissement médical</a> et <a href="/sources.html">sources</a></li>
             </ul>
@@ -45,7 +46,7 @@ export const homePages = [
             <p class="fresh">Mis à jour régulièrement</p>
             <h3>Tous les guides et l’espace coach</h3>
             <p class="offer-line">Accès à vie • Aucun abonnement</p>
-            <p>Tous les guides détaillés, la bibliothèque d’exercices, les programmes, les profils, la FAQ, le calculateur, le guide dos, le programme sommeil, la nutrition générale, les tests de force, d’endurance et le bilan sportif, et l’espace coach personnel avec le suivi douleur, mobilité, sommeil et tests.</p>
+            <p>Tous les guides détaillés, la bibliothèque d’exercices, les programmes, les profils, la FAQ, le calculateur, le guide dos, le programme sommeil, les séances et programmes de yoga, la nutrition générale, les tests de force, d’endurance et le bilan sportif, et l’espace coach personnel avec le suivi douleur, mobilité, sommeil, yoga et tests.</p>
             <a class="btn btn-primary" href="/acces.html">Voir l’offre</a>
           </article>
         </div>
@@ -94,8 +95,8 @@ export const homePages = [
       </section>
 
       <section class="section" id="modules">
-        <h2>Dos, posture, sommeil, récupération et tests</h2>
-        <div class="grid cols-3">
+        <h2>Dos, posture, sommeil, yoga, récupération et tests</h2>
+        <div class="grid cols-2">
           <article class="card">
             <p class="badge">Aperçu gratuit</p>
             <h3>Mal de dos, posture et mobilité</h3>
@@ -113,6 +114,12 @@ export const homePages = [
             <h3>Tests sportifs à la maison</h3>
             <p>Sécurité, échauffement, et un mini-test chaise contre le mur et gainage planche. Les tests de force, d’endurance et le bilan complet sont dans l’accès complet.</p>
             <a href="/tests-sportifs.html">Ouvrir l’aperçu et le mini-test</a>
+          </article>
+          <article class="card">
+            <p class="badge">Aperçu gratuit</p>
+            <h3>Yoga débutant à la maison</h3>
+            <p>Bienfaits concrets, respiration simple et quatre postures faciles, sans matériel. Les séances guidées dos, sommeil, souplesse et anti-stress sont dans l’accès complet.</p>
+            <a href="/yoga.html">Ouvrir le yoga gratuit</a>
           </article>
         </div>
       </section>
@@ -132,6 +139,7 @@ export const homePages = [
           <li><a href="/profil-debutant.html">Programme sportif débutant</a></li>
           <li><a href="/mal-de-dos.html">Mal de dos, lombalgie et posture bureau</a></li>
           <li><a href="/sommeil.html">Mieux dormir et cycles de sommeil</a></li>
+          <li><a href="/yoga.html">Yoga débutant, respiration et étirements</a></li>
           <li><a href="/tests-sportifs.html">Tests sportifs d’auto-évaluation</a></li>
           <li><a href="/vitamines-mineraux.html">Vitamines, minéraux et micronutriments</a></li>
           <li><a href="/digestion.html">Digestion, fibres et microbiote</a></li>

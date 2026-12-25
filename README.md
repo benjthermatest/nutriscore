@@ -1,6 +1,6 @@
 # NutriSport — Guide de santé générale, nutrition et sport
 
-NutriSport est le guide complet en français pour reprendre le contrôle de ta forme, de ton alimentation et de ta santé au quotidien, quel que soit ton niveau de départ. Tu y retrouves des programmes d'entraînement clairs et illustrés (à la maison avec ou sans matériel, ou en salle), des plans précis selon ton objectif (prise de masse, sèche, perte de poids, remise en forme), des tests sportifs interactifs pour évaluer ta force et ton endurance, des guides complets sur la nutrition, le dos, la posture, la mobilité et le sommeil, ainsi qu'un espace personnel pour suivre tes progrès étape par étape. Mis à jour régulièrement pour rester fiable, simple et concret.
+NutriSport est le guide complet en français pour reprendre le contrôle de ta forme, de ton alimentation et de ta santé au quotidien, quel que soit ton niveau de départ. Tu y retrouves des programmes d'entraînement clairs et illustrés (à la maison avec ou sans matériel, ou en salle), des plans précis selon ton objectif (prise de masse, sèche, perte de poids, remise en forme), des tests sportifs interactifs pour évaluer ta force et ton endurance, des guides complets sur la nutrition, le dos, la posture, la mobilité, le sommeil et le yoga débutant à la maison, ainsi qu'un espace personnel pour suivre tes progrès étape par étape. Mis à jour régulièrement pour rester fiable, simple et concret.
 
 Site en ligne : https://coaching-sportif-perso.onrender.com
 
