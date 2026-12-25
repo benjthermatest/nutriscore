@@ -1,19 +1,19 @@
 import { fig, cite, sources } from "./helpers.js";
-import { HOME_FAQ } from "../seo.js";
+import { HOME_FAQ, OFFICIAL_DESCRIPTION } from "../seo.js";
 
 export const homePages = [
   {
     slug: "index",
     title: "Accueil",
     section: "Accueil",
-    description: "Guide français de nutrition et de sport : une partie gratuite, et un accès complet à découvrir.",
+    description: OFFICIAL_DESCRIPTION,
     body: `
       <section class="hero">
         <div>
           <p class="kicker">Guide de santé générale, nutrition et sport</p>
           <p class="fresh">Mis à jour régulièrement</p>
           <h1>NutriSport — Guide de santé générale, nutrition et sport</h1>
-          <p class="lead">Manger et bouger, avec des repères clairs. La partie gratuite donne les bases, trois explications sourcées et un aperçu d’exercices. L’accès complet ouvre tous les guides et l’espace coach personnel.</p>
+          <p class="lead">${OFFICIAL_DESCRIPTION}</p>
           <div class="actions">
             <a class="btn btn-primary" href="/trois-reperes.html">Lire les 3 repères gratuits</a>
             <a class="btn btn-secondary" href="/acces.html">Voir l’offre</a>
