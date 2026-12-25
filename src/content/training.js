@@ -39,12 +39,14 @@ export const trainingPages = [
         <article class="card"><h2>Cardio</h2><p>Marche, vélo, course, natation : le cœur, le souffle et la dépense.</p><a href="/cardio.html">Lire</a></article>
         <article class="card"><h2>Mobilité</h2><p>Amplitude utile, échauffement et récupération, sans chercher la douleur.</p><a href="/mobilite.html">Lire</a></article>
       </div>
-      <p>La bibliothèque détaille la technique. Les programmes organisent la semaine. La page maison ou salle adapte le matériel.</p>
+      <p>La bibliothèque détaille la technique. Les programmes organisent la semaine. La page maison ou salle adapte le matériel. Les tests sportifs aident à choisir un point de départ.</p>
       <div class="actions">
         <a class="btn btn-primary" href="/bibliotheque.html">Ouvrir la bibliothèque</a>
         <a class="btn btn-secondary" href="/programmes.html">Voir les programmes</a>
         <a class="btn btn-secondary" href="/petits-exercices.html">Petits exercices faciles</a>
+        <a class="btn btn-secondary" href="/tests-sportifs.html">Faire un mini-test gratuit</a>
       </div>
+      <p>Les tests de force, d’endurance et le bilan complet font partie de l’accès à 20 € qu'une seule fois — accès à vie. <a href="/test-force.html">Tests de force</a> · <a href="/test-endurance.html">Tests d’endurance</a> · <a href="/test-bilan-complet.html">Bilan complet</a>.</p>
       ${sources(`${cite("oms-ap", "OMS, 2020")}, ${cite("spf", "Santé publique France")}.`)}
     `,
   },

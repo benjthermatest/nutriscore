@@ -218,6 +218,22 @@ const seo = {
     title: "Nutrition pratique : budget, batch cooking et profils | NutriSport",
     description: "Courses à petit budget, repas rapides, batch cooking, végétarien, flexitarien, bureau, horaires décalés et nutrition selon l’âge.",
   },
+  "tests-sportifs": {
+    title: "Tests sportifs à la maison : chaise, planche et auto-évaluation | NutriSport",
+    description: "Aperçu gratuit des tests sportifs chez soi : sécurité, échauffement, mini-test chaise contre le mur et gainage planche. Tests complets à 20 € qu'une seule fois — accès à vie.",
+  },
+  "test-force": {
+    title: "Tests de force à la maison : pompes, squats, chaise et gainage | NutriSport",
+    description: "Protocoles et barèmes des tests de force sans matériel : pompes, squats en 1 minute, chaise contre le mur et planche. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+  },
+  "test-endurance": {
+    title: "Tests d’endurance : Ruffier-Dickson, marche 6 minutes et Cooper | NutriSport",
+    description: "Tests cardio accessibles : calculateur Ruffier-Dickson, marche de 6 minutes, Cooper et demi-Cooper. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+  },
+  "test-bilan-complet": {
+    title: "Bilan sportif complet : calculateur de niveau force, cardio et mobilité | NutriSport",
+    description: "Calculateur de bilan sportif : profil par domaine, points forts, axes prioritaires et suivi. Inclus dans l’accès à 20 € qu'une seule fois — accès à vie.",
+  },
 };
 
 export const NOINDEX = new Set(["espace", "paiement-succes", "paiement-annule"]);

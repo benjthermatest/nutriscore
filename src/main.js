@@ -1,5 +1,6 @@
 import "./account.js";
 import "./access.js";
+import { bindFitnessTests } from "./tests.js";
 
 const navToggle = document.querySelector(".nav-toggle");
 const nav = document.querySelector(".site-nav");
@@ -337,4 +338,8 @@ bindTools();
 bindAdForm();
 bindPostureTest();
 bindSleepCalc();
-document.addEventListener("nutrisport:content", bindTools);
+bindFitnessTests();
+document.addEventListener("nutrisport:content", () => {
+  bindTools();
+  bindFitnessTests();
+});

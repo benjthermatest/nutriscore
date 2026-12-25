@@ -11,6 +11,7 @@ import { freePages } from "./gratuit.js";
 import { publicitePages } from "./publicite.js";
 import { modulePages } from "./modules.js";
 import { generalNutritionPages } from "./nutrition-generale.js";
+import { testPages } from "./tests.js";
 import { isFree } from "./acces.js";
 
 export const pages = [
@@ -18,6 +19,7 @@ export const pages = [
   ...freePages,
   ...publicitePages,
   ...modulePages,
+  ...testPages,
   ...nutritionPages,
   ...generalNutritionPages,
   ...pratiquePages,

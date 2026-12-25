@@ -78,6 +78,7 @@ export const freePages = [
           <li>Programme sommeil et récupération sur 21 jours, routines du soir et relaxation écrite.</li>
           <li>Journal de sommeil : heures, qualité et suivi des progrès.</li>
           <li>Nutrition générale : vitamines et minéraux, digestion et fibres, étiquettes, hydratation, caféine, alcool et repas du quotidien.</li>
+          <li>Tests sportifs complets : force, endurance, calculateur Ruffier-Dickson et bilan avec suivi.</li>
         </ul>
         <div class="actions">
           <button class="btn btn-primary pay-btn" type="button">Débloquer — 20 € qu'une seule fois — accès à vie</button>

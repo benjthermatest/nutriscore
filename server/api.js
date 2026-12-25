@@ -246,6 +246,10 @@ export async function handleApi(request) {
       ? (await sql("select logged_on::text as logged_on, bedtime, wake_time, hours, quality, note from sleep_logs where user_id = $1 order by logged_on desc limit 30", [user.id]))
         .map((row) => ({ ...row, logged_on: day(row.logged_on) }))
       : [];
+    const fitness = paid
+      ? (await sql("select logged_on::text as logged_on, force_level, cardio_level, mobility_level, overall, push_variant, push_reps, plank_sec, chair_sec, cardio_type, cardio_value, mobility from fitness_tests where user_id = $1 order by logged_on desc limit 24", [user.id]))
+        .map((row) => ({ ...row, logged_on: day(row.logged_on) }))
+      : [];
     return json(200, {
       email: user.email,
       has_paid: paid,
@@ -256,6 +260,7 @@ export async function handleApi(request) {
       sessions: paid ? sessions : [],
       mobility,
       sleep,
+      fitness,
     });
   }
 
@@ -431,6 +436,56 @@ export async function handleApi(request) {
       [randomUUID(), user.id, loggedOn, bedtime, wake, hours, quality, note],
     );
     return json(200, { ok: true, hours });
+  }
+
+  if (url.pathname === "/api/fitness-tests" && request.method === "POST") {
+    const body = await readJson(request);
+    const loggedOn = String(body.logged_on || "").slice(0, 10);
+    const pushVariant = ["mur", "genoux", "classiques"].includes(body.push_variant) ? body.push_variant : "";
+    const pushReps = Number(body.push_reps);
+    const plankSec = Number(body.plank_sec);
+    const chairSec = Number(body.chair_sec);
+    const cardioType = ["marche", "ruffier", "demi-cooper", "cooper"].includes(body.cardio_type) ? body.cardio_type : "";
+    const cardioValue = Number(body.cardio_value);
+    const mobility = Number(body.mobility);
+    const levels = ["À construire", "Débutant", "Intermédiaire", "Confirmé", "Avancé"];
+    const forceLevel = levels.includes(body.force_level) ? body.force_level : "";
+    const cardioLevel = levels.includes(body.cardio_level) ? body.cardio_level : "";
+    const mobilityLevel = levels.includes(body.mobility_level) ? body.mobility_level : "";
+    const overall = levels.includes(body.overall) ? body.overall : "";
+    if (
+      !/^\d{4}-\d{2}-\d{2}$/.test(loggedOn)
+      || !pushVariant
+      || !Number.isInteger(pushReps) || pushReps < 0 || pushReps > 120
+      || !Number.isInteger(plankSec) || plankSec < 0 || plankSec > 300
+      || !Number.isInteger(chairSec) || chairSec < 0 || chairSec > 300
+      || !cardioType
+      || !Number.isFinite(cardioValue)
+      || !Number.isInteger(mobility) || mobility < 0 || mobility > 10
+      || !forceLevel || !cardioLevel || !mobilityLevel || !overall
+    ) {
+      return json(400, { error: "Bilan sportif invalide." });
+    }
+    await sql(
+      `insert into fitness_tests (
+         id, user_id, logged_on, push_variant, push_reps, plank_sec, chair_sec,
+         cardio_type, cardio_value, mobility, force_level, cardio_level, mobility_level, overall
+       ) values ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13, $14)
+       on conflict (user_id, logged_on) do update set
+         push_variant = excluded.push_variant,
+         push_reps = excluded.push_reps,
+         plank_sec = excluded.plank_sec,
+         chair_sec = excluded.chair_sec,
+         cardio_type = excluded.cardio_type,
+         cardio_value = excluded.cardio_value,
+         mobility = excluded.mobility,
+         force_level = excluded.force_level,
+         cardio_level = excluded.cardio_level,
+         mobility_level = excluded.mobility_level,
+         overall = excluded.overall`,
+      [randomUUID(), user.id, loggedOn, pushVariant, pushReps, plankSec, chairSec, cardioType, cardioValue, mobility, forceLevel, cardioLevel, mobilityLevel, overall],
+    );
+    return json(200, { ok: true });
   }
 
   return json(404, { error: "Introuvable." });
