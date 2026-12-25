@@ -12,8 +12,6 @@ function move(id, name, text) {
     </article>`;
 }
 
-const offer = "20 € qu'une seule fois — accès à vie";
-
 export const testPages = [
   {
     slug: "tests-sportifs",
@@ -83,14 +81,14 @@ export const testPages = [
 
       <section class="section">
         <h2>Les tests complets de l’accès à vie</h2>
-        <p>Le mini-test ci-dessus est gratuit. Les protocoles détaillés, les barèmes homme/femme, le cardio et le bilan interactif font partie de l’accès complet, à <strong>${offer}</strong>.</p>
+        <p>Le mini-test ci-dessus est gratuit. Les protocoles détaillés, les barèmes homme/femme, le cardio et le bilan interactif font partie de l’accès complet.</p>
         <div class="grid cols-3">
           <article class="card">
             <p class="badge badge-paid">Accès complet</p>
             <p class="fresh">Mis à jour régulièrement</p>
             <h3>Tests de force</h3>
             <p>Pompes au mur, sur les genoux ou classiques, squats en 1 minute, chaise, planche ventrale et latérale. Protocoles, erreurs fréquentes et barèmes par niveau.</p>
-            <p class="offer-line">${offer}</p>
+            <p class="offer-line">Accès à vie</p>
             <a href="/test-force.html">Voir les tests de force</a>
           </article>
           <article class="card">
@@ -98,7 +96,7 @@ export const testPages = [
             <p class="fresh">Mis à jour régulièrement</p>
             <h3>Tests d’endurance</h3>
             <p>Ruffier-Dickson avec calculateur, marche de 6 minutes pour débutants, surpoids et seniors, Cooper et demi-Cooper pour les profils plus entraînés.</p>
-            <p class="offer-line">${offer}</p>
+            <p class="offer-line">Accès à vie</p>
             <a href="/test-endurance.html">Voir les tests d’endurance</a>
           </article>
           <article class="card">
@@ -106,15 +104,15 @@ export const testPages = [
             <p class="fresh">Mis à jour régulièrement</p>
             <h3>Bilan sportif complet</h3>
             <p>Saisissez vos résultats et obtenez un profil par domaine, vos points forts, vos axes prioritaires et les pages adaptées. Suivi dans le temps, ou nouveau bilan tous les 30 jours.</p>
-            <p class="offer-line">${offer}</p>
+            <p class="offer-line">Accès à vie</p>
             <a href="/test-bilan-complet.html">Voir le bilan complet</a>
           </article>
         </div>
         <div class="offer">
-          <p class="offer-line">${offer} • Aucun abonnement</p>
+          <p class="offer-line">Accès à vie • Aucun abonnement</p>
           <p>L’accès complet ouvre aussi les programmes, la bibliothèque d’exercices et l’espace coach personnel.</p>
           <div class="actions">
-            <a class="btn btn-primary" href="/acces.html">Débloquer — ${offer}</a>
+            <a class="btn btn-primary" href="/acces.html">Voir l’offre</a>
             <a class="btn btn-secondary" href="/exercices.html">Revoir les bases du sport</a>
           </div>
         </div>
@@ -133,7 +131,7 @@ export const testPages = [
       <h1>Tests de force sans matériel</h1>
       <p>Ces tests mesurent l’endurance de force : combien de répétitions propres, ou combien de temps vous tenez une position. Ils se font à la maison, avec le poids du corps, un mur et une chaise. ${cite("acsm-force", "ACSM, 2009")}</p>
       <div class="callout"><strong>Avant de commencer.</strong> Échauffez-vous 5 minutes. Arrêtez en cas de douleur vive au genou, à l’épaule ou au dos. En cas d’obésité, de maladie ou de reprise, demandez un avis médical. ${cite("has-obesite", "HAS")}</div>
-      <p class="offer-line">${offer} • Aucun abonnement</p>
+      <p class="offer-line">Accès à vie • Aucun abonnement</p>
 
       <nav class="toc" aria-label="Sommaire des tests de force">
         <strong>Aller à</strong>
@@ -268,7 +266,7 @@ export const testPages = [
         <li><strong>Confirmé ou avancé :</strong> progression de charge, <a href="/prise-de-masse.html">prise de masse</a> si c’est l’objectif, ou <a href="/seche.html">sèche</a>.</li>
         <li>Après 65 ans : <a href="/profil-seniors.html">profil seniors</a>.</li>
       </ul>
-      <p>Pour regrouper force, cardio et mobilité : <a href="/test-bilan-complet.html">bilan sportif complet</a>. Offre : ${offer}.</p>
+      <p>Pour regrouper force, cardio et mobilité : <a href="/test-bilan-complet.html">bilan sportif complet</a>.</p>
       ${sources(`${cite("acsm-force", "ACSM, 2009")}, ${cite("oms-ap", "OMS, 2020")}, ${cite("has-obesite", "HAS, 2022")}.`)}
     `,
   },
@@ -283,7 +281,7 @@ export const testPages = [
       <h1>Tests cardio et d’endurance</h1>
       <p>Le cardio décrit la capacité à tenir un effort où le souffle et le cœur montent. Choisissez le test adapté : marche de 6 minutes si vous débutez, si vous êtes en surpoids ou senior ; Ruffier-Dickson si les flexions de jambes sont possibles ; Cooper seulement si vous courez déjà. ${cite("oms-ap", "OMS")}</p>
       <div class="callout"><strong>Sécurité cardio.</strong> Ne faites pas ces tests en cas de douleur thoracique, de malaise, de fièvre, ou si un médecin a limité l’effort. Arrêtez si l’essoufflement devient inhabituel. Un test de Ruffier ne dépiste pas une maladie du cœur. En urgence, appelez le 15 ou le 112.</div>
-      <p class="offer-line">${offer} • Aucun abonnement</p>
+      <p class="offer-line">Accès à vie • Aucun abonnement</p>
 
       <nav class="toc" aria-label="Sommaire des tests d’endurance">
         <strong>Aller à</strong>
@@ -412,7 +410,7 @@ export const testPages = [
         <li>Si vous tenez déjà la course : la plupart des séances restent faciles ou modérées. Voir <a href="/profil-endurance.html">profil endurance</a>.</li>
         <li>Refaites le même test toutes les 4 à 6 semaines, dans des conditions proches.</li>
       </ul>
-      <p>Le bilan qui rassemble force, cardio et mobilité est sur la page <a href="/test-bilan-complet.html">bilan sportif complet</a>. Offre : ${offer}.</p>
+      <p>Le bilan qui rassemble force, cardio et mobilité est sur la page <a href="/test-bilan-complet.html">bilan sportif complet</a>.</p>
       ${sources(`${cite("oms-ap", "OMS, 2020")}, ${cite("ruffier", "IRBMS")}, ${cite("marche-6", "Enright et Sherrill, 1998")}, ${cite("ats-marche", "ATS / ERS, 2014")}, ${cite("cooper", "Cooper, 1968")}, ${cite("has-obesite", "HAS, 2022")}.`)}
     `,
   },
@@ -427,7 +425,7 @@ export const testPages = [
       <h1>Calculateur de bilan sportif complet</h1>
       <p>Faites d’abord les tests, puis saisissez vos résultats. Le calculateur donne un niveau par domaine, un point fort, un axe prioritaire et des liens vers les pages NutriSport adaptées. Il fonctionne dans votre navigateur, sans service extérieur.</p>
       <div class="callout">Ce bilan est une auto-évaluation. Il ne remplace pas un médecin. Arrêtez les tests en cas de douleur, de malaise ou d’essoufflement inhabituel.</div>
-      <p class="offer-line">${offer} • Aucun abonnement</p>
+      <p class="offer-line">Accès à vie • Aucun abonnement</p>
       <p>Protocoles détaillés : <a href="/test-force.html">tests de force</a> et <a href="/test-endurance.html">tests d’endurance</a>. Mini-test gratuit : <a href="/tests-sportifs.html">aperçu des tests sportifs</a>.</p>
 
       <section class="section tool" id="bilan">

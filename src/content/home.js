@@ -6,17 +6,17 @@ export const homePages = [
     slug: "index",
     title: "Accueil",
     section: "Accueil",
-    description: "Guide français de nutrition et de sport : une partie gratuite, et un accès complet à 20 € qu'une seule fois — accès à vie.",
+    description: "Guide français de nutrition et de sport : une partie gratuite, et un accès complet à découvrir.",
     body: `
       <section class="hero">
         <div>
           <p class="kicker">Guide de santé générale, nutrition et sport</p>
           <p class="fresh">Mis à jour régulièrement</p>
           <h1>NutriSport — Guide de santé générale, nutrition et sport</h1>
-          <p class="lead">Manger et bouger, avec des repères clairs. La partie gratuite donne les bases, trois explications sourcées et un aperçu d’exercices. L’accès complet, à 20 € qu'une seule fois — accès à vie, ouvre tous les guides et l’espace coach personnel.</p>
+          <p class="lead">Manger et bouger, avec des repères clairs. La partie gratuite donne les bases, trois explications sourcées et un aperçu d’exercices. L’accès complet ouvre tous les guides et l’espace coach personnel.</p>
           <div class="actions">
             <a class="btn btn-primary" href="/trois-reperes.html">Lire les 3 repères gratuits</a>
-            <a class="btn btn-secondary" href="/acces.html">Voir l’accès à 20 € qu'une seule fois — accès à vie</a>
+            <a class="btn btn-secondary" href="/acces.html">Voir l’offre</a>
           </div>
         </div>
         ${fig("/images/hero-nutrition-sport.jpg", "Personne qui fait un squat, personne qui marche et assiette de poulet, riz et légumes, pour illustrer le sport et la nutrition", "Trois gestes de base : renforcer, marcher, et composer une assiette lisible.")}
@@ -43,10 +43,10 @@ export const homePages = [
           <article class="card offer">
             <p class="badge badge-paid">Accès complet</p>
             <p class="fresh">Mis à jour régulièrement</p>
-            <h3>20 € qu'une seule fois — accès à vie</h3>
-            <p class="offer-line">20 € qu'une seule fois — accès à vie • Aucun abonnement</p>
+            <h3>Tous les guides et l’espace coach</h3>
+            <p class="offer-line">Accès à vie • Aucun abonnement</p>
             <p>Tous les guides détaillés, la bibliothèque d’exercices, les programmes, les profils, la FAQ, le calculateur, le guide dos, le programme sommeil, la nutrition générale, les tests de force, d’endurance et le bilan sportif, et l’espace coach personnel avec le suivi douleur, mobilité, sommeil et tests.</p>
-            <a class="btn btn-primary" href="/acces.html">Débloquer — 20 € qu'une seule fois — accès à vie</a>
+            <a class="btn btn-primary" href="/acces.html">Voir l’offre</a>
           </article>
         </div>
       </section>
@@ -90,7 +90,7 @@ export const homePages = [
             <p>La liste d’ingrédients est écrite par ordre de poids décroissant. Les trois premiers disent donc de quoi le produit est surtout fait. ${cite("ue-etiquetage", "règlement UE 1169/2011")}</p>
           </article>
         </div>
-        <p>La lecture détaillée des étiquettes, les vitamines, les fibres et les repas à petit budget sont dans l’accès complet, à 20 € qu'une seule fois — accès à vie.</p>
+        <p>La lecture détaillée des étiquettes, les vitamines, les fibres et les repas à petit budget sont dans l’accès complet. <a href="/acces.html">Voir l’offre</a>.</p>
       </section>
 
       <section class="section" id="modules">
@@ -111,7 +111,7 @@ export const homePages = [
           <article class="card">
             <p class="badge">Aperçu gratuit</p>
             <h3>Tests sportifs à la maison</h3>
-            <p>Sécurité, échauffement, et un mini-test chaise contre le mur et gainage planche. Les tests de force, d’endurance et le bilan complet sont dans l’accès à 20 € qu'une seule fois — accès à vie.</p>
+            <p>Sécurité, échauffement, et un mini-test chaise contre le mur et gainage planche. Les tests de force, d’endurance et le bilan complet sont dans l’accès complet.</p>
             <a href="/tests-sportifs.html">Ouvrir l’aperçu et le mini-test</a>
           </article>
         </div>

@@ -78,7 +78,7 @@ export const morePages = [
       <p class="kicker">Outils</p>
       <h1>Calculateur et choix du profil</h1>
       <p>Ces outils fonctionnent dans votre navigateur. Ils ne enregistrent rien. Le calculateur estime le métabolisme de repos avec l’équation de Mifflin-St Jeor, puis une dépense et une répartition des macros. ${cite("mifflin", "Mifflin et al., 1990")}</p>
-      <p>Pour situer votre niveau sportif, le <a href="/test-bilan-complet.html">bilan sportif complet</a> rassemble force, cardio et mobilité. L’aperçu gratuit est sur la page <a href="/tests-sportifs.html">tests sportifs</a>. Ces pages font partie de l’accès à 20 € qu'une seule fois — accès à vie, sauf l’aperçu et le mini-test.</p>
+      <p>Pour situer votre niveau sportif, le <a href="/test-bilan-complet.html">bilan sportif complet</a> rassemble force, cardio et mobilité. L’aperçu gratuit est sur la page <a href="/tests-sportifs.html">tests sportifs</a>. Ces pages font partie de l’accès complet, sauf l’aperçu et le mini-test.</p>
       <section class="tool" aria-labelledby="calc-title">
         <h2 id="calc-title">Calculateur de calories et de macros</h2>
         <form id="calc-form" class="form-grid">

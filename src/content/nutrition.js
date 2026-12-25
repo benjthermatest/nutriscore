@@ -39,7 +39,7 @@ export const nutritionPages = [
           <li>Les légumes surgelés nature comptent dans les fruits et légumes du jour. ${cite("spf", "Santé publique France")}</li>
           <li>Sur une étiquette, les trois premiers ingrédients sont ceux présents en plus grande quantité. ${cite("ue-etiquetage", "UE 1169/2011")}</li>
         </ul>
-        <p>Les guides complets sur les vitamines, la digestion, les étiquettes et le petit budget font partie de l’accès à 20 € qu'une seule fois — accès à vie.</p>
+        <p>Les guides complets sur les vitamines, la digestion, les étiquettes et le petit budget font partie de l’accès complet. <a href="/acces.html">Voir l’offre</a>.</p>
       </section>
       ${sources(`${cite("spf", "Santé publique France, recommandations adultes, 2019")}, ${cite("anses-vitc", "Anses, vitamine C")}, ${cite("ue-etiquetage", "règlement UE 1169/2011")}.`)}
     `,

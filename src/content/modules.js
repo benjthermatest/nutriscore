@@ -77,8 +77,8 @@ export const modulePages = [
 
       <section class="section">
         <h2>Ce que l’accès complet ajoute</h2>
-        <p>Le forfait <strong>20 € qu'une seule fois — accès à vie</strong> ouvre les guides illustrés par zone, le programme de 6 à 8 semaines, les routines bureau, voiture et après-sport, et le suivi douleur et mobilité dans l’espace personnel.</p>
-        <p><a class="btn btn-primary" href="/dos-guide.html">Voir le guide dos</a> <a class="btn btn-secondary" href="/acces.html">20 € qu'une seule fois — accès à vie</a></p>
+        <p>L’accès complet ouvre les guides illustrés par zone, le programme de 6 à 8 semaines, les routines bureau, voiture et après-sport, et le suivi douleur et mobilité dans l’espace personnel.</p>
+        <p><a class="btn btn-primary" href="/dos-guide.html">Voir le guide dos</a> <a class="btn btn-secondary" href="/acces.html">Voir l’offre</a></p>
       </section>
       ${sources(`${cite("has-lombalgie", "HAS, 2019")}, ${cite("ameli-dos", "Assurance Maladie")}, ${cite("spf", "Santé publique France")}.`)}
     `,
@@ -125,7 +125,7 @@ export const modulePages = [
 
       <section class="section">
         <h2>Ce que l’accès complet ajoute</h2>
-        <p>Le forfait <strong>20 € qu'une seule fois — accès à vie</strong> ouvre le programme sommeil et récupération sur 21 jours, les routines du soir, les techniques de relaxation écrites, et le journal de sommeil dans l’espace personnel.</p>
+        <p>L’accès complet ouvre le programme sommeil et récupération sur 21 jours, les routines du soir, les techniques de relaxation écrites, et le journal de sommeil dans l’espace personnel. <a href="/acces.html">Voir l’offre</a>.</p>
         <p><a class="btn btn-primary" href="/sommeil-programme.html">Voir le programme sommeil</a> <a class="btn btn-secondary" href="/recuperation.html">Récupération après le sport</a></p>
       </section>
       ${sources(`${cite("sommeil", "Watson et al., 2015")}, ${cite("aasm-hygiene", "AASM")}, ${cite("cafeine-sommeil", "Drake et al., 2013")}.`)}
@@ -194,7 +194,7 @@ export const modulePages = [
       <p>À l’arrêt, et seulement à l’arrêt : réglez le siège pour garder le dos contre le dossier, puis faites 5 mentons rentrés. Après un long trajet, marchez quelques minutes avant de porter un sac.</p>
       <h3>Après-sport</h3>
       <p>Marche lente 3 minutes, puis étirement léger de l’arrière des cuisses et ouverture de la poitrine. Pas d’étirement forcé sur un muscle encore très chaud et douloureux.</p>
-      <p>Le suivi douleur, mobilité et séances se fait dans <a href="/espace.html">l’espace personnel</a>, inclus dans le forfait 20 € qu'une seule fois — accès à vie.</p>
+      <p>Le suivi douleur, mobilité et séances se fait dans <a href="/espace.html">l’espace personnel</a>, inclus dans l’accès complet.</p>
       ${sources(`${cite("has-lombalgie", "HAS, 2019")}, ${cite("ameli-dos", "Assurance Maladie")}, ${cite("spf", "Santé publique France")}.`)}
     `,
   },
@@ -235,7 +235,7 @@ export const modulePages = [
       <p>L’AASM conseille de ne pas rester longtemps au lit à lutter. Levez-vous pour une activité calme, lumière basse, puis revenez quand la somnolence revient. ${cite("aasm-hygiene", "AASM")}</p>
 
       <h2>Journal</h2>
-      <p>Le journal de sommeil, avec les heures, la qualité et le suivi des progrès, est dans <a href="/espace.html">l’espace personnel</a>. Il fait partie du forfait 20 € qu'une seule fois — accès à vie.</p>
+      <p>Le journal de sommeil, avec les heures, la qualité et le suivi des progrès, est dans <a href="/espace.html">l’espace personnel</a>. Il fait partie de l’accès complet.</p>
       <p><a href="/sommeil.html">Revoir les bases gratuites et le calculateur de cycles</a></p>
       ${sources(`${cite("sommeil", "Watson et al., 2015")}, ${cite("aasm-hygiene", "AASM")}, ${cite("cafeine-sommeil", "Drake et al., 2013")}.`)}
     `,

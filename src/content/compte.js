@@ -8,7 +8,8 @@ export const accountPages = [
       <p class="kicker">Espace personnel</p>
       <h1>Votre espace, si vous le souhaitez</h1>
       <p>Les pages gratuites restent ouvertes sans compte. Le compte sert à payer l’accès complet, puis à ouvrir l’espace coach personnel. Le mot de passe est haché. Il n’est jamais affiché.</p>
-      <p class="offer-line">20 € qu'une seule fois — accès à vie • Aucun abonnement</p>
+      <p class="offer-line">Accès à vie • Aucun abonnement</p>
+      <p><a href="/acces.html">Voir l’offre</a></p>
       <div class="grid cols-2">
         <section class="tool">
           <h2>Créer un compte</h2>

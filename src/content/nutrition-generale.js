@@ -20,7 +20,7 @@ export const generalNutritionPages = [
         <article class="card"><h2>Eau, caféine et alcool</h2><p>Hydratation et énergie au quotidien.</p><a href="/boissons-energie.html">Lire le guide</a></article>
         <article class="card"><h2>Nutrition pratique</h2><p>Petit budget, batch cooking, profils végétarien et flexitarien, bureau, horaires décalés et âges.</p><a href="/nutrition-quotidien.html">Lire le guide</a></article>
       </div>
-      <p>L’ensemble fait partie du forfait 20 € qu'une seule fois — accès à vie.</p>
+      <p>L’ensemble fait partie de l’accès complet.</p>
     `,
   },
   {
