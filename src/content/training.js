@@ -1,4 +1,4 @@
-import { fig, cite, sources } from "./helpers.js";
+import { fig, cite, sources, goldenRules, safetyBlock } from "./helpers.js";
 import { exercises } from "./exercises-data.js";
 
 function exerciseCard(exercise) {
@@ -14,8 +14,7 @@ function exerciseCard(exercise) {
       <p><strong>Séries et répétitions :</strong> ${exercise.sets}</p>
       <p><strong>Technique</strong></p>
       <ol>${exercise.steps.map((step) => `<li>${step}</li>`).join("")}</ol>
-      <p><strong>Erreurs fréquentes</strong></p>
-      <ul>${exercise.mistakes.map((item) => `<li>${item}</li>`).join("")}</ul>
+      ${safetyBlock(exercise.id)}
       <p><strong>Maison :</strong> ${exercise.home}<br><strong>Salle :</strong> ${exercise.gym}</p>
     </article>`;
 }
@@ -34,6 +33,7 @@ export const trainingPages = [
       ${fig("/images/types-exercice.jpg", "Trois illustrations : une personne en squat, une personne qui court, une personne qui s’étire sur le côté", "Renforcement, cardio et mobilité se complètent.")}
       <p>L’OMS recommande aux adultes de 18 à 64 ans au moins 150 à 300 minutes d’activité aérobie d’intensité modérée par semaine, ou 75 à 150 minutes d’intensité soutenue, ou une combinaison des deux. Elle recommande aussi un renforcement musculaire d’intensité modérée ou plus, sollicitant les principaux groupes musculaires, au moins 2 fois par semaine. ${cite("oms-ap", "OMS, 2020")}</p>
       <p>Santé publique France formule un repère plus quotidien : au moins 30 minutes d’activités physiques dynamiques par jour, et en complément du renforcement, de l’assouplissement et de l’équilibre au moins 2 fois par semaine. Elle conseille aussi de marcher un peu toutes les 2 heures pour rompre le temps assis. ${cite("spf", "Santé publique France")}</p>
+      ${goldenRules()}
       <div class="grid cols-3">
         <article class="card"><h2>Musculation</h2><p>Charges, poids du corps ou élastiques pour gagner en force et en muscle.</p><a href="/musculation.html">Lire</a></article>
         <article class="card"><h2>Cardio</h2><p>Marche, vélo, course, natation : le cœur, le souffle et la dépense.</p><a href="/cardio.html">Lire</a></article>
@@ -61,6 +61,7 @@ export const trainingPages = [
       ${fig("/images/types-exercice.jpg", "Trois illustrations : une personne en squat, une personne qui court, une personne qui s’étire", "Le squat illustre le renforcement. Le cardio et la mobilité restent à côté, pas à la place.")}
       <p>La musculation, ou entraînement contre résistance, améliore la force, la masse musculaire, l’os et la fonction. L’ACSM recommande une progression adaptée au niveau. ${cite("acsm-force", "ACSM, 2009")}</p>
       <p>L’OMS demande un renforcement des principaux groupes musculaires au moins 2 jours par semaine. ${cite("oms-ap", "OMS")} Une séance utile couvre en général une poussée, un tirage, un mouvement de jambes et un gainage.</p>
+      ${goldenRules()}
       <h2>Repères de l’ACSM</h2>
       <ul>
         <li><strong>Débutant</strong> : charges permettant environ 8 à 12 répétitions, 1 à 3 séries, 2 à 3 jours par semaine.</li>
@@ -92,6 +93,7 @@ export const trainingPages = [
       <h1>Cardio</h1>
       ${fig("/images/types-exercice.jpg", "Illustration centrale d’une personne qui court, entre un squat et un étirement", "La course est une forme de cardio. La marche rapide en est une autre, souvent plus accessible.")}
       <p>Le cardio, ou activité aérobie, sollicite le cœur, les poumons et les grands groupes musculaires de façon prolongée. Il améliore l’endurance et contribue à la santé cardiovasculaire. ${cite("oms-ap", "OMS")}</p>
+      ${goldenRules()}
       <h2>Intensité, en termes simples</h2>
       <ul>
         <li><strong>Modérée</strong> : vous êtes essoufflé, mais vous pouvez encore parler par phrases. La marche rapide en est l’exemple le plus accessible.</li>
@@ -129,6 +131,7 @@ export const trainingPages = [
       <h1>Mobilité</h1>
       ${fig("/images/types-exercice.jpg", "Illustration d’une personne qui s’étire sur le côté, à côté d’un squat et d’une course", "La mobilité prépare les gestes du quotidien et les exercices de renforcement.")}
       <p>La mobilité est la capacité à bouger une articulation dans une amplitude utile, avec du contrôle. Elle aide la technique du squat, de la fente ou du développé. Santé publique France recommande, en complément de l’activité dynamique, des activités d’assouplissement et d’équilibre au moins 2 fois par semaine. ${cite("spf", "Santé publique France")}</p>
+      ${goldenRules()}
       <h2>Règles simples</h2>
       <ul>
         <li>Échauffez-vous avant d’étirer longtemps.</li>
@@ -149,7 +152,8 @@ export const trainingPages = [
     body: `
       <p class="kicker">Exercices</p>
       <h1>Bibliothèque par groupe musculaire</h1>
-      <p>Chaque fiche montre le mouvement en deux temps, la technique, les erreurs fréquentes, et une version maison ou salle. Les séries indiquées sont des points de départ, cohérents avec les fourchettes de l’ACSM pour le renforcement. ${cite("acsm-force", "ACSM, 2009")}</p>
+      <p>Chaque fiche montre le mouvement en deux temps, la technique, les erreurs à éviter avec le risque de blessure, le bon repère, et une version maison ou salle. Les séries indiquées sont des points de départ, cohérents avec les fourchettes de l’ACSM pour le renforcement. ${cite("acsm-force", "ACSM, 2009")}</p>
+      ${goldenRules()}
       <nav class="toc" aria-label="Groupes musculaires">
         <strong>Aller à un groupe</strong>
         <ol>${groups.map((group) => `<li><a href="#groupe-${group.toLowerCase().replace(/[^a-z]+/g, "-")}">${group}</a></li>`).join("")}</ol>
@@ -176,6 +180,8 @@ export const trainingPages = [
       <h1>Programmes du débutant à l’avancé</h1>
       ${fig("/images/semaine-programme.jpg", "Sept cases colorées représentant une semaine, avec des icônes d’haltère, de chaussure de course et de lune", "Une semaine lisible alterne renforcement, cardio et récupération.")}
       <p>Les fréquences ci-dessous suivent les repères de progression de l’ACSM : 2 à 3 jours pour un débutant, 3 à 4 pour un intermédiaire, 4 à 5 pour un pratiquant avancé. ${cite("acsm-force", "ACSM, 2009")} Le cardio complète la semaine pour atteindre les repères de l’OMS. ${cite("oms-ap", "OMS")}</p>
+      ${goldenRules()}
+      <p>Avant chaque mouvement, lisez la fiche : erreurs à éviter, risque de blessure et bon repère. <a href="/bibliotheque.html">Ouvrir la bibliothèque</a>.</p>
       <h2>Débutant : 3 séances, corps entier</h2>
       <p>Lundi, mercredi, vendredi. Échauffement 8 minutes. Repos d’au moins un jour entre deux séances de renforcement.</p>
       <div class="table-wrap"><table>
@@ -259,6 +265,7 @@ export const trainingPages = [
           </ul>
         </article>
       </div>
+      ${goldenRules()}
       <p>Les deux lieux permettent d’atteindre les repères de l’OMS. La régularité compte plus que le cadre. ${cite("oms-ap", "OMS")}</p>
       ${sources(cite("oms-ap", "OMS, 2020"))}
     `,

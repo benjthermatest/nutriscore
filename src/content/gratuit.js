@@ -1,4 +1,4 @@
-import { cite, fig, sources } from "./helpers.js";
+import { cite, fig, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 function move(id, name, text) {
   return `
@@ -9,6 +9,7 @@ function move(id, name, text) {
         <figcaption>Départ à gauche, arrivée à droite.</figcaption>
       </figure>
       <p>${text}</p>
+      ${safetyBlock(id)}
     </article>`;
 }
 
@@ -52,6 +53,7 @@ export const freePages = [
       ${fig("/images/maison-salle.jpg", "Musculation maison : une personne fait un squat dans un salon, à côté d’un banc et d’haltères", "Trois mouvements suffisent pour un premier aperçu. La bibliothèque complète fait partie de l’accès à vie.")}
       <h2>Trois mouvements</h2>
       <p>Ces trois exercices se font sans matériel. Arrêtez en cas de douleur vive. En cas d’obésité, de maladie ou de reprise après une longue pause, demandez un avis médical.</p>
+      ${goldenRules()}
       ${move("squat-chaise", "Se lever d’une chaise", "Asseyez-vous sur une chaise stable, pieds à plat. Penchez légèrement le buste, poussez dans les talons et levez-vous sans élan. Rasseyez-vous lentement. 2 à 3 séries de 6 à 10.")}
       ${move("pompe-mur", "Pompes contre le mur", "Mains sur le mur, un peu plus larges que les épaules. Corps aligné. Pliez les coudes pour approcher la poitrine du mur, puis poussez. 2 à 3 séries de 8 à 12.")}
       ${move("marche", "Marche", "10 à 20 minutes, à une allure où parler reste possible.")}

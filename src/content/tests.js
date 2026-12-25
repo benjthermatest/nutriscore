@@ -1,4 +1,4 @@
-import { cite, fig, sources } from "./helpers.js";
+import { cite, fig, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 function move(id, name, text) {
   return `
@@ -9,6 +9,7 @@ function move(id, name, text) {
         <figcaption>Départ à gauche, arrivée à droite.</figcaption>
       </figure>
       <p>${text}</p>
+      ${safetyBlock(id)}
     </article>`;
 }
 
@@ -30,6 +31,7 @@ export const testPages = [
       <p>L’OMS recommande aux adultes au moins 150 à 300 minutes d’activité d’endurance modérée par semaine, et du renforcement au moins 2 fois par semaine. ${cite("oms-ap", "OMS, 2020")} Un test sert à orienter cette activité. Il ne remplace pas ces repères.</p>
 
       <div class="callout"><strong>Sécurité.</strong> Consultez un médecin avant de vous tester en cas d’obésité, de maladie cardiaque, d’hypertension non suivie, de grossesse, de douleur thoracique, d’essoufflement inhabituel, ou de reprise après une longue pause. Arrêtez tout de suite en cas de douleur vive, de vertige, de malaise ou d’oppression. En France, en cas d’urgence, appelez le 15 ou le 112.</div>
+      ${goldenRules()}
 
       <h2>Matériel utile</h2>
       <ul>
@@ -131,6 +133,7 @@ export const testPages = [
       <h1>Tests de force sans matériel</h1>
       <p>Ces tests mesurent l’endurance de force : combien de répétitions propres, ou combien de temps vous tenez une position. Ils se font à la maison, avec le poids du corps, un mur et une chaise. ${cite("acsm-force", "ACSM, 2009")}</p>
       <div class="callout"><strong>Avant de commencer.</strong> Échauffez-vous 5 minutes. Arrêtez en cas de douleur vive au genou, à l’épaule ou au dos. En cas d’obésité, de maladie ou de reprise, demandez un avis médical. ${cite("has-obesite", "HAS")}</div>
+      ${goldenRules()}
       <p class="offer-line">Accès à vie • Aucun abonnement</p>
 
       <nav class="toc" aria-label="Sommaire des tests de force">
@@ -281,6 +284,7 @@ export const testPages = [
       <h1>Tests cardio et d’endurance</h1>
       <p>Le cardio décrit la capacité à tenir un effort où le souffle et le cœur montent. Choisissez le test adapté : marche de 6 minutes si vous débutez, si vous êtes en surpoids ou senior ; Ruffier-Dickson si les flexions de jambes sont possibles ; Cooper seulement si vous courez déjà. ${cite("oms-ap", "OMS")}</p>
       <div class="callout"><strong>Sécurité cardio.</strong> Ne faites pas ces tests en cas de douleur thoracique, de malaise, de fièvre, ou si un médecin a limité l’effort. Arrêtez si l’essoufflement devient inhabituel. Un test de Ruffier ne dépiste pas une maladie du cœur. En urgence, appelez le 15 ou le 112.</div>
+      ${goldenRules()}
       <p class="offer-line">Accès à vie • Aucun abonnement</p>
 
       <nav class="toc" aria-label="Sommaire des tests d’endurance">
@@ -425,6 +429,7 @@ export const testPages = [
       <h1>Calculateur de bilan sportif complet</h1>
       <p>Faites d’abord les tests, puis saisissez vos résultats. Le calculateur donne un niveau par domaine, un point fort, un axe prioritaire et des liens vers les pages NutriSport adaptées. Il fonctionne dans votre navigateur, sans service extérieur.</p>
       <div class="callout">Ce bilan est une auto-évaluation. Il ne remplace pas un médecin. Arrêtez les tests en cas de douleur, de malaise ou d’essoufflement inhabituel.</div>
+      ${goldenRules()}
       <p class="offer-line">Accès à vie • Aucun abonnement</p>
       <p>Protocoles détaillés : <a href="/test-force.html">tests de force</a> et <a href="/test-endurance.html">tests d’endurance</a>. Mini-test gratuit : <a href="/tests-sportifs.html">aperçu des tests sportifs</a>.</p>
 

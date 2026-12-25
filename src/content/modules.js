@@ -1,4 +1,4 @@
-import { cite, fig, sources } from "./helpers.js";
+import { cite, fig, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 function move(id, name, text) {
   return `
@@ -9,6 +9,7 @@ function move(id, name, text) {
         <figcaption>Départ à gauche, arrivée à droite.</figcaption>
       </figure>
       <p>${text}</p>
+      ${safetyBlock(id)}
     </article>`;
 }
 
@@ -23,6 +24,7 @@ export const modulePages = [
       <h1>Mal de dos, posture et mobilité</h1>
       <p class="lead">Pour une lombalgie commune, rester actif dans la limite de la douleur aide souvent plus qu’un repos prolongé au lit. Ce module donne un aperçu de prévention et de bien-être. Il ne pose pas de diagnostic.</p>
       <div class="callout"><strong>Consultez un médecin</strong> en cas de douleur forte ou persistante, de douleur après un choc, de fièvre, de perte de force, ou de troubles pour uriner. Ces signes demandent un avis médical, pas un exercice de plus.</div>
+      ${goldenRules()}
       <p>La Haute Autorité de Santé indique que l’exercice physique est le traitement principal d’une évolution favorable de la lombalgie commune, avec une reprise des activités quotidiennes et une activité progressive. ${cite("has-lombalgie", "HAS, 2019")} L’Assurance Maladie rappelle qu’un repos au lit de plus d’une journée ou deux n’est pas une solution, et que rester actif aide souvent à aller mieux plus vite. ${cite("ameli-dos", "Assurance Maladie")}</p>
       <p>La posture au bureau, les étirements doux et la mobilité comptent surtout comme habitudes : se lever, marcher un peu, et éviter de rester figé longtemps. Santé publique France conseille de bouger régulièrement et de couper le temps assis. ${cite("spf", "Santé publique France")}</p>
 
@@ -141,6 +143,7 @@ export const modulePages = [
       <h1>Mal de dos, posture et mobilité</h1>
       <p>Ces exercices sont simples et progressifs. Ils s’adressent à une gêne commune, dans la limite d’une douleur supportable. Ils ne remplacent pas un médecin ni un kinésithérapeute. La HAS recommande une activité progressive, adaptée à la personne. ${cite("has-lombalgie", "HAS, 2019")}</p>
       <div class="callout"><strong>Arrêtez</strong> en cas de douleur vive, d’irradiation dans la jambe qui augmente, de fourmillements, ou de perte de force. Consultez en cas de douleur forte ou persistante.</div>
+      ${goldenRules()}
 
       <nav class="toc" aria-label="Sommaire du guide dos">
         <strong>Aller à</strong>
@@ -169,10 +172,12 @@ export const modulePages = [
       <article class="exercise" id="etirement-ischio">
         <h3>Arrière des cuisses, dos long</h3>
         <p>Assis au bord d’une chaise, une jambe allongée, penchez le buste depuis les hanches jusqu’à une tension légère derrière la cuisse. Le dos reste long. 20 à 30 secondes, puis l’autre côté. Pas de rebond.</p>
+        ${safetyBlock("etirement-ischio")}
       </article>
       <article class="exercise" id="etirement-pectoraux">
         <h3>Ouverture devant une porte</h3>
         <p>Avant-bras contre le montant, avancez d’un petit pas jusqu’à sentir l’avant de l’épaule et le haut de la poitrine. 20 secondes, sans douleur vive. Utile après une journée épaules en avant.</p>
+        ${safetyBlock("etirement-pectoraux")}
       </article>
 
       <h2 id="bureau">Posture au bureau</h2>
@@ -194,6 +199,9 @@ export const modulePages = [
       <p>À l’arrêt, et seulement à l’arrêt : réglez le siège pour garder le dos contre le dossier, puis faites 5 mentons rentrés. Après un long trajet, marchez quelques minutes avant de porter un sac.</p>
       <h3>Après-sport</h3>
       <p>Marche lente 3 minutes, puis étirement léger de l’arrière des cuisses et ouverture de la poitrine. Pas d’étirement forcé sur un muscle encore très chaud et douloureux.</p>
+      ${safetyBlock("marche")}
+      ${safetyBlock("etirement-ischio")}
+      ${safetyBlock("etirement-pectoraux")}
       <p>Le suivi douleur, mobilité et séances se fait dans <a href="/espace.html">l’espace personnel</a>, inclus dans l’accès complet.</p>
       ${sources(`${cite("has-lombalgie", "HAS, 2019")}, ${cite("ameli-dos", "Assurance Maladie")}, ${cite("spf", "Santé publique France")}.`)}
     `,
@@ -229,6 +237,7 @@ export const modulePages = [
       <h2>Techniques de relaxation écrites</h2>
       <h3>Respiration lente</h3>
       <p>Allongé, inspirez par le nez en comptant jusqu’à 4, puis expirez en comptant jusqu’à 6. Continuez 3 à 5 minutes. Si vous avez le vertige, revenez à une respiration normale.</p>
+      ${safetyBlock("expire-longue")}
       <h3>Relâchement du corps</h3>
       <p>Serrez doucement les pieds 3 secondes, puis relâchez. Remontez : mollets, cuisses, ventre, mains, épaules, visage. Le contraste aide à remarquer la tension, sans chercher une performance.</p>
       <h3>Si le sommeil ne vient pas</h3>

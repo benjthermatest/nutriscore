@@ -263,6 +263,38 @@ th { background: #ead9c0; }
 .exercise { padding: 1rem; margin: 1rem 0; }
 .exercise h3 { margin-top: 0; }
 .meta { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.safety {
+  background: #f6e2cf;
+  border: 1px solid #e4c4ae;
+  border-left: 5px solid var(--coral);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  margin: 0.9rem 0 0;
+}
+.safety h4 {
+  margin: 0 0 0.5rem;
+  color: #6a3b2c;
+  font-size: 1rem;
+}
+.safety ul { margin: 0.3rem 0 0.7rem; padding-left: 1.15rem; }
+.safety li { margin: 0.4rem 0; }
+.safety-cue {
+  margin: 0;
+  background: #e7f3f1;
+  border-radius: 10px;
+  padding: 0.55rem 0.7rem;
+}
+.golden-rules {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 5px solid var(--teal);
+  border-radius: var(--radius);
+  padding: 1rem 1.15rem;
+  margin: 1.2rem 0;
+}
+.golden-rules h2 { margin-top: 0; font-size: 1.25rem; }
+.golden-rules ul { margin: 0.4rem 0 0; padding-left: 1.15rem; }
+.golden-rules li { margin: 0.45rem 0; }
 
 .tool { padding: 1.1rem; max-width: 100%; }
 .form-grid {

@@ -133,6 +133,7 @@ function dashboardView(dashboard, name) {
       <h3>Entraînement recommandé</h3>
       <p>${dashboard.training.sessions} séance(s) par semaine. ${escapeHtml(dashboard.training.note)}</p>
       <ul>${dashboard.training.moves.map((move) => `<li>${escapeHtml(move)}</li>`).join("")}</ul>
+      <p>Avant chaque mouvement, lisez les erreurs à éviter et le risque de blessure sur la fiche. Une douleur vive au genou, à l’épaule, au dos ou au cou n’est pas une simple fatigue musculaire : arrêtez l’exercice.</p>
       <p>${dashboard.training.links.map((link) => `<a href="${link.href}">${escapeHtml(link.label)}</a>`).join(" · ")}</p>
       <h3>Guides utiles</h3>
       <p>${dashboard.guides.map((link) => `<a href="${link.href}">${escapeHtml(link.label)}</a>`).join(" · ")}</p>

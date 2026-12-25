@@ -1,4 +1,4 @@
-import { fig, cite, sources } from "./helpers.js";
+import { fig, cite, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 export const profilePages = [
   {
@@ -58,6 +58,10 @@ export const profilePages = [
         <li>Augmentez la durée avant l’intensité.</li>
         <li>Levez-vous régulièrement pour rompre le temps assis. ${cite("spf", "Santé publique France")}</li>
       </ul>
+      ${goldenRules()}
+      ${safetyBlock("marche")}
+      ${safetyBlock("squat-chaise")}
+      ${safetyBlock("pompe-mur")}
       <h2>Alimentation durable</h2>
       <p>La HAS indique que la réduction énergétique doit être modérée et personnalisée, que les régimes déséquilibrés ou très restrictifs sont déconseillés, et qu’une alimentation de type méditerranéen est un modèle intéressant. Les modifications doivent rester en phase avec le PNNS. ${cite("has-obesite", "HAS")}</p>
       <p>La HAS rappelle aussi qu’un bilan énergétique négatif est nécessaire pour perdre du poids, et donne comme exemple qu’un déficit de 500 à 1 000 kcal par jour permet une perte attendue de 0,5 à 1 kg par semaine. ${cite("has-obesite", "HAS")} Ce chiffre est un exemple de la HAS, pas une consigne à appliquer seul.</p>
@@ -150,6 +154,7 @@ export const profilePages = [
         <li>Mangez à heures régulières, avec une source de protéines à chaque repas.</li>
         <li>Buvez de l’eau, et dormez à horaires assez réguliers.</li>
       </ol>
+      ${goldenRules()}
       <h2>Séance débutant, 30 à 40 minutes</h2>
       <ul>
         <li>Échauffement : 5 minutes de marche, puis chat-vache.</li>
@@ -159,6 +164,12 @@ export const profilePages = [
         <li><a href="/bibliotheque.html#pont-fessier">Pont fessier</a>, 2 séries de 10.</li>
         <li><a href="/bibliotheque.html#planche">Planche</a> sur les genoux, 2 fois 15 secondes.</li>
       </ul>
+      <p>Chaque fiche de la bibliothèque explique comment ne pas faire le mouvement, et pourquoi une mauvaise exécution peut blesser.</p>
+      ${safetyBlock("squat")}
+      ${safetyBlock("pompes")}
+      ${safetyBlock("rowing")}
+      ${safetyBlock("pont-fessier")}
+      ${safetyBlock("planche")}
       <h2>Erreurs de débutant</h2>
       <ul>
         <li>Trop de séances dès la première semaine.</li>
@@ -193,6 +204,12 @@ export const profilePages = [
         <li>Renforcement avec élastique léger.</li>
         <li>Mollets, pour la stabilité à la marche.</li>
       </ul>
+      ${goldenRules()}
+      ${safetyBlock("squat-chaise")}
+      ${safetyBlock("marche")}
+      ${safetyBlock("equilibre-un-pied")}
+      ${safetyBlock("rowing-elastique")}
+      ${safetyBlock("mollets")}
       <h2>Semaine possible</h2>
       <div class="table-wrap"><table>
         <thead><tr><th>Jour</th><th>Activité</th></tr></thead>
@@ -261,6 +278,12 @@ export const profilePages = [
           <tr><td>1 ou 2 jours</td><td>Repos ou mobilité</td></tr>
         </tbody>
       </table></div>
+      ${goldenRules()}
+      ${safetyBlock("course")}
+      ${safetyBlock("squat")}
+      ${safetyBlock("fente")}
+      ${safetyBlock("planche")}
+      ${safetyBlock("rowing")}
       <h2>Fer</h2>
       <p>Les sports d’endurance, surtout chez les femmes, justifient une attention au fer. Un bilan se fait avec un médecin, pas par une supplémentation systématique.</p>
       ${sources(`${cite("acsm-nut", "ACSM, 2016")}, ${cite("issn-timing", "ISSN")}, ${cite("issn-prot", "ISSN")}, ${cite("oms-ap", "OMS")}, ${cite("efsa-eau", "EFSA")}.`)}

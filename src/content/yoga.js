@@ -1,4 +1,4 @@
-import { cite, fig, sources } from "./helpers.js";
+import { cite, fig, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 function pose(id, name, html) {
   return `
@@ -9,6 +9,7 @@ function pose(id, name, html) {
         <figcaption>Départ à gauche, arrivée à droite. Schéma simple, pas une démonstration professionnelle.</figcaption>
       </figure>
       ${html}
+      ${safetyBlock(id)}
     </article>`;
 }
 
@@ -40,6 +41,7 @@ export const yogaPages = [
       ${fig("/images/types-exercice.jpg", "Personne qui s’étire, pour illustrer une pratique de yoga douce à la maison", "Une pratique courte et régulière aide souvent plus qu’une séance trop ambitieuse.")}
 
       <div class="callout"><strong>Écoutez vos sensations.</strong> Une tension légère peut être normale. Une douleur vive, un fourmillement, un vertige ou un essoufflement inhabituel demandent d’arrêter. En cas de douleur aiguë, de blessure, de grossesse, de maladie ou de reprise après une longue pause, demandez un avis médical avant de commencer. Ce guide ne pose pas de diagnostic et ne remplace pas un cours encadré ni un professionnel de santé.</div>
+      ${goldenRules()}
 
       <h2>Pourquoi essayer le yoga, concrètement</h2>
       <p>Le yoga associe postures, respiration et temps de pause. Le NCCIH indique qu’il peut aider le bien-être général, le stress, le sommeil et l’équilibre, et qu’il peut apporter un léger bénéfice pour certaines douleurs, dont le bas du dos. ${cite("nccih-yoga", "NCCIH")} Ces effets varient selon les personnes. Ils ne sont pas une promesse de guérison.</p>
@@ -106,6 +108,7 @@ export const yogaPages = [
           <li><strong>Répétez</strong> 6 à 8 cycles, soit environ 2 minutes. Si le compte 4-6 est trop long, comptez 3-4.</li>
         </ol>
         <p><strong>Durée conseillée :</strong> 2 minutes. <strong>Quand :</strong> au début d’une séance, ou le soir. <strong>Adaptation :</strong> si le nez est bouché, respirez par la bouche, plus lentement.</p>
+        ${safetyBlock("respiration-abdominale")}
       </article>
 
       <article class="exercise" id="coherence">
@@ -122,6 +125,7 @@ export const yogaPages = [
         </ol>
         <p><strong>Variante 4-7-8, seulement si elle vous convient :</strong> inspirez sur 4, retenez doucement sur 7, expirez sur 8. Faites 3 cycles maximum au début. Si retenir le souffle angoisse ou donne le vertige, restez sur la cohérence 5-5, sans rétention.</p>
         <p><strong>Durée conseillée :</strong> 2 à 5 minutes. <strong>Respiration associée :</strong> nasale si possible. <strong>Précaution :</strong> pas de rétention longue en cas de problème cardiaque, respiratoire, de grossesse ou d’hypertension non suivie, sans avis médical.</p>
+        ${safetyBlock("coherence")}
       </article>
 
       <h2 id="postures">Quatre postures de base, faciles pour débuter</h2>
@@ -216,6 +220,7 @@ export const yogaPages = [
       <h1>Bibliothèque de postures et respirations</h1>
       <p>Ces fiches complètent les quatre postures gratuites. Chaque posture indique un objectif simple, le souffle, les erreurs fréquentes et une variante. Le NCCIH rappelle que le yoga est en général une activité sûre pour une personne en bonne santé lorsqu’il est pratiqué avec prudence, et que les débutants gagnent à éviter les postures extrêmes. ${cite("nccih-yoga", "NCCIH")}</p>
       <div class="callout"><strong>Arrêtez</strong> en cas de douleur vive, de fourmillement, de vertige ou d’essoufflement inhabituel. Demandez un avis médical en cas de blessure, de douleur aiguë, de grossesse ou de maladie.</div>
+      ${goldenRules()}
 
       <nav class="toc" aria-label="Sommaire de la bibliothèque yoga">
         <strong>Aller à</strong>
@@ -347,14 +352,17 @@ export const yogaPages = [
           <li>Pause poumons vides sur 4, sans forcer.</li>
         </ol>
         <p>4 cycles. Si les pauses gênent, faites seulement inspire 4, expire 4. Pas de rétention en cas de vertige, de grossesse ou de problème cardiorespiratoire sans avis.</p>
+        ${safetyBlock("respiration-carree")}
       </article>
       <article class="card" id="nadi">
         <h3>Respiration alternée, version très simple</h3>
         <p>Assis, bouchez doucement une narine avec le pouce, inspirez par l’autre, changez, expirez. 6 cycles. Le geste reste léger. Si le nez est bouché, revenez à la cohérence cardiaque. Ce n’est pas un exercice de performance.</p>
+        ${safetyBlock("nadi")}
       </article>
       <article class="card" id="expire-longue">
         <h3>Expire plus longue, pour le soir</h3>
         <p>Inspirez sur 4, expirez sur 6 ou 8. 8 cycles. Utile avant Savasana. Si le souffle manque, raccourcissez.</p>
+        ${safetyBlock("expire-longue")}
       </article>
 
       <h2 id="niveaux-payants">Repères selon le niveau</h2>
@@ -380,6 +388,8 @@ export const yogaPages = [
       <h1>Séances guidées et programmes yoga</h1>
       <p>Chaque séance suit le même fil : arriver, échauffer, enchaîner, revenir au calme. Les temps sont indicatifs. Si une posture ne convient pas, prenez la variante de la <a href="/yoga-postures.html">bibliothèque</a>. Les bases gratuites restent disponibles sur la <a href="/yoga.html">page yoga</a>.</p>
       <div class="callout">Ces séances ne traitent pas une maladie. En cas de douleur aiguë ou de blessure, arrêtez et demandez un avis médical. La HAS rappelle qu’en cas de lombalgie, l’activité se choisit aussi selon la préférence de la personne, de façon progressive. ${cite("has-lombalgie", "HAS, 2019")}</div>
+      ${goldenRules()}
+      <p>Chaque posture de la <a href="/yoga-postures.html">bibliothèque</a> détaille les erreurs à éviter, le risque de blessure et le bon repère. Si une posture de séance ne convient pas, prenez la variante plutôt que de forcer.</p>
 
       <nav class="toc" aria-label="Sommaire des séances yoga">
         <strong>Aller à</strong>
@@ -407,6 +417,9 @@ export const yogaPages = [
           <li>Cercles d’épaules lents, 6 vers l’avant, 6 vers l’arrière.</li>
           <li>Menton un peu rentré, 6 fois, sans baisser la tête.</li>
         </ol>
+        ${safetyBlock("yoga-montagne")}
+        ${safetyBlock("cercles-epaules")}
+        ${safetyBlock("menton-rentre")}
         <h3>3. Enchaînement, 10 minutes</h3>
         <ol>
           <li>Chat-vache, 8 allers-retours, mouvement petit.</li>
@@ -415,8 +428,14 @@ export const yogaPages = [
           <li>Torsion douce assise ou sur chaise, 4 respirations par côté.</li>
           <li>Pont doux, 6 montées lentes, ou bascule du bassin allongé si le pont est trop fort.</li>
         </ol>
+        ${safetyBlock("chat-vache")}
+        ${safetyBlock("yoga-enfant")}
+        ${safetyBlock("yoga-sphinx")}
+        ${safetyBlock("yoga-torsion")}
+        ${safetyBlock("pont-fessier")}
         <h3>4. Retour au calme, 5 minutes</h3>
         <p>Savasana, genoux pliés si le bas du dos tire. Expire un peu plus longue.</p>
+        ${safetyBlock("yoga-savasana")}
         <h3>Progression</h3>
         <ul>
           <li><strong>Débutant :</strong> gardez les variantes chaise et les petits mouvements, 3 fois par semaine.</li>
@@ -440,6 +459,11 @@ export const yogaPages = [
           <li><strong>3 minutes.</strong> Jambes au mur, ou mollets sur une chaise. Si cela ne convient pas, genoux pliées, pieds au sol.</li>
           <li><strong>4 à 6 minutes.</strong> Savasana. Si le sommeil vient, la séance a rempli son rôle. Sinon, levez-vous pour une activité calme plutôt que de lutter au lit. ${cite("aasm-hygiene", "AASM")}</li>
         </ol>
+        ${safetyBlock("expire-longue")}
+        ${safetyBlock("chat-vache")}
+        ${safetyBlock("yoga-enfant")}
+        ${safetyBlock("yoga-jambes-mur")}
+        ${safetyBlock("yoga-savasana")}
         <p><strong>Progression :</strong> débutant, 10 minutes. Intermédiaire, 15 minutes en allongeant seulement la respiration et Savasana, sans ajouter de posture intense.</p>
       </article>
 
@@ -459,6 +483,13 @@ export const yogaPages = [
           <li><strong>Épaules, 3 minutes.</strong> Enfant bras allongés, ou mains sur le dossier d’une chaise, buste qui recule.</li>
           <li><strong>Retour au calme, 4 minutes.</strong> Savasana.</li>
         </ol>
+        ${safetyBlock("chat-vache")}
+        ${safetyBlock("yoga-torsion")}
+        ${safetyBlock("yoga-papillon")}
+        ${safetyBlock("fente-mobilite")}
+        ${safetyBlock("etirement-ischio")}
+        ${safetyBlock("yoga-enfant")}
+        ${safetyBlock("yoga-savasana")}
         <p><strong>Progression :</strong> semaines 1 et 2, amplitudes petites. Ensuite, ajoutez 10 secondes de maintien, jamais de douleur vive. Un corps raide progresse souvent par la régularité, pas par la force.</p>
       </article>
 
@@ -477,6 +508,14 @@ export const yogaPages = [
           <li><strong>3 minutes.</strong> Torsion allongée douce, 4 respirations par côté.</li>
           <li><strong>4 minutes.</strong> Expire longue, puis Savasana.</li>
         </ol>
+        ${safetyBlock("coherence")}
+        ${safetyBlock("yoga-montagne")}
+        ${safetyBlock("flexion-avant")}
+        ${safetyBlock("yoga-guerrier")}
+        ${safetyBlock("yoga-chien")}
+        ${safetyBlock("torsion-allongee")}
+        ${safetyBlock("expire-longue")}
+        ${safetyBlock("yoga-savasana")}
         <p>Après le sport, attendez que le souffle soit redescendu. Le yoga de récupération n’est pas un second entraînement intense. ${cite("oms-ap", "OMS")}</p>
         <p><strong>Progression :</strong> débutant, 15 minutes et guerrier très court. Intermédiaire, 20 minutes avec un second passage de l’enchaînement debout.</p>
       </article>
