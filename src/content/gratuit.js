@@ -79,6 +79,7 @@ export const freePages = [
           <li>Journal de sommeil : heures, qualité et suivi des progrès.</li>
           <li>Nutrition générale : vitamines et minéraux, digestion et fibres, étiquettes, hydratation, caféine, alcool et repas du quotidien.</li>
           <li>Tests sportifs complets : force, endurance, calculateur Ruffier-Dickson et bilan avec suivi.</li>
+          <li>Yoga : bibliothèque de postures, séances guidées dos, sommeil, souplesse et anti-stress, programmes sur plusieurs semaines.</li>
         </ul>
         <div class="actions">
           <button class="btn btn-primary pay-btn" type="button">Débloquer — 20 € qu'une seule fois — accès à vie</button>

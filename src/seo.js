@@ -1,6 +1,6 @@
 export const SITE_URL = "https://coaching-sportif-perso.onrender.com";
 export const OG_IMAGE = `${SITE_URL}/images/hero-nutrition-sport.jpg`;
-export const OFFICIAL_DESCRIPTION = "NutriSport est le guide complet en français pour reprendre le contrôle de ta forme, de ton alimentation et de ta santé au quotidien, quel que soit ton niveau de départ. Tu y retrouves des programmes d'entraînement clairs et illustrés (à la maison avec ou sans matériel, ou en salle), des plans précis selon ton objectif (prise de masse, sèche, perte de poids, remise en forme), des tests sportifs interactifs pour évaluer ta force et ton endurance, des guides complets sur la nutrition, le dos, la posture, la mobilité et le sommeil, ainsi qu'un espace personnel pour suivre tes progrès étape par étape. Mis à jour régulièrement pour rester fiable, simple et concret.";
+export const OFFICIAL_DESCRIPTION = "NutriSport est le guide complet en français pour reprendre le contrôle de ta forme, de ton alimentation et de ta santé au quotidien, quel que soit ton niveau de départ. Tu y retrouves des programmes d'entraînement clairs et illustrés (à la maison avec ou sans matériel, ou en salle), des plans précis selon ton objectif (prise de masse, sèche, perte de poids, remise en forme), des tests sportifs interactifs pour évaluer ta force et ton endurance, des guides complets sur la nutrition, le dos, la posture, la mobilité, le sommeil et le yoga débutant à la maison, ainsi qu'un espace personnel pour suivre tes progrès étape par étape. Mis à jour régulièrement pour rester fiable, simple et concret.";
 
 const seo = {
   index: {
@@ -235,6 +235,18 @@ const seo = {
     title: "Bilan sportif complet : calculateur de niveau force, cardio et mobilité | NutriSport",
     description: "Calculateur de bilan sportif : profil par domaine, points forts, axes prioritaires et suivi. Inclus dans l’accès à vie.",
   },
+  yoga: {
+    title: "Yoga débutant à la maison, sans matériel | NutriSport",
+    description: "Yoga débutant à la maison : respiration simple, postures faciles, dos, sommeil, souplesse et anti-stress. Sans matériel. Séances complètes dans l’accès à vie.",
+  },
+  "yoga-postures": {
+    title: "Postures de yoga illustrées : respiration, variantes et erreurs | NutriSport",
+    description: "Bibliothèque de postures de yoga avec bienfaits, respiration, erreurs fréquentes et variantes. Pranayama accessible. Inclus dans l’accès à vie.",
+  },
+  "yoga-seances": {
+    title: "Séances yoga dos, sommeil, souplesse et anti-stress | NutriSport",
+    description: "Séances guidées de yoga pour le dos et la posture, le soir pour mieux dormir, la souplesse et l’anti-stress, avec programmes sur plusieurs semaines.",
+  },
 };
 
 export const NOINDEX = new Set(["espace", "paiement-succes", "paiement-annule"]);
@@ -272,5 +284,9 @@ export const HOME_FAQ = [
   {
     question: "L’accès complet est-il un abonnement ?",
     answer: "Non. L’accès complet se découvre sur la page d’offre. Il n’y a pas d’abonnement.",
+  },
+  {
+    question: "Peut-on commencer le yoga à la maison, sans matériel ?",
+    answer: "Oui. La page yoga gratuite propose une respiration simple et quatre postures de base. Les séances guidées par objectif font partie de l’accès à vie.",
   },
 ];

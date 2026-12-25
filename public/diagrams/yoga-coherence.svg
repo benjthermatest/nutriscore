@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="300" viewBox="0 0 640 300" role="img" aria-label="Cohérence cardiaque : assis, inspire 5 secondes, expire 5 secondes">
+  <rect width="640" height="300" fill="#efe0c8"/>
+  
+    <g transform="translate(0,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Départ</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)">
+  <rect x="42" y="86" width="10" height="112" rx="2" fill="#b08968"/>
+  <rect x="42" y="128" width="78" height="10" rx="2" fill="#b08968"/>
+  <rect x="48" y="138" width="8" height="60" fill="#b08968"/>
+  <rect x="104" y="138" width="8" height="60" fill="#b08968"/><ellipse cx="78" cy="86" rx="12" ry="10" fill="#f2c6b8" opacity="0.95"/><path d="M104,198 L100,158 L78,128 L118,158 L126,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,66 L78,128" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,128 L60,96 L78,66 L96,96 L108,128" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="48" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  
+    <g transform="translate(320,0)">
+      <rect x="8" y="8" width="300" height="250" rx="18" fill="#fbf4e8" stroke="#dcc7a8"/>
+      <text x="158" y="36" text-anchor="middle" font-family="Georgia, serif" font-size="16" fill="#0f6e6b">Arrivée</text>
+      <line x1="40" y1="230" x2="276" y2="230" stroke="#d9cbb6" stroke-width="3"/>
+      <g transform="translate(70,28)">
+  <rect x="42" y="86" width="10" height="112" rx="2" fill="#b08968"/>
+  <rect x="42" y="128" width="78" height="10" rx="2" fill="#b08968"/>
+  <rect x="48" y="138" width="8" height="60" fill="#b08968"/>
+  <rect x="104" y="138" width="8" height="60" fill="#b08968"/><ellipse cx="78" cy="90" rx="20" ry="14" fill="#f2c6b8" opacity="0.95"/><path d="M104,198 L100,158 L78,128 L118,158 L126,198" fill="none" stroke="#1c3d3a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path d="M78,66 L78,128" fill="none" stroke="#1c3d3a" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/><path d="M70,128 L60,96 L78,66 L96,96 L108,128" fill="none" stroke="#1c3d3a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="78" cy="48" r="11" fill="#efe0c8" stroke="#1c3d3a" stroke-width="3"/></g>
+    </g>
+  <text x="320" y="286" text-anchor="middle" font-family="system-ui, sans-serif" font-size="13" fill="#1c3d3a">Cohérence cardiaque : assis, inspire 5 secondes, expire 5 secondes</text>
+</svg>

@@ -12,6 +12,7 @@ import { publicitePages } from "./publicite.js";
 import { modulePages } from "./modules.js";
 import { generalNutritionPages } from "./nutrition-generale.js";
 import { testPages } from "./tests.js";
+import { yogaPages } from "./yoga.js";
 import { isFree } from "./acces.js";
 
 export const pages = [
@@ -20,6 +21,7 @@ export const pages = [
   ...publicitePages,
   ...modulePages,
   ...testPages,
+  ...yogaPages,
   ...nutritionPages,
   ...generalNutritionPages,
   ...pratiquePages,

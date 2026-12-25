@@ -1,3 +1,5 @@
+import { bindYogaAssist, yogaAssistView, yogaProfileForm } from "./yoga-coach.js";
+
 const espaceRoot = document.querySelector("#espace-root");
 
 function escapeHtml(value) {
@@ -224,23 +226,79 @@ function trackingView(weights, sessions, mobility, sleep, fitness) {
     </section>`;
 }
 
+function yogaPayload(form) {
+  const data = new FormData(form);
+  const sensitive = data.getAll("sensitive").filter((value) => value && value !== "aucune");
+  return {
+    yoga_goal: data.get("yoga_goal"),
+    yoga_level: data.get("yoga_level"),
+    yoga_body: data.get("yoga_body"),
+    minutes: Number(data.get("minutes")),
+    sensitive: sensitive.length ? sensitive.join(",") : "aucune",
+  };
+}
+
 async function renderEspace() {
   const root = document.querySelector("#espace-root");
   if (!root || root.hidden) return;
   try {
     const data = await api("/api/me");
-    if (!data.has_paid) return;
     root.hidden = false;
+    const paid = Boolean(data.has_paid);
     root.innerHTML = `
       <p>Connecté avec ${escapeHtml(data.email)}. <button class="btn btn-secondary" id="logout-btn" type="button">Se déconnecter</button></p>
-      ${profileForm(data.profile || {})}
-      ${dashboardView(data.dashboard, data.profile?.display_name)}
-      ${trackingView(data.weights || [], data.sessions || [], data.mobility || [], data.sleep || [], data.fitness || [])}
+      ${yogaProfileForm(data.yoga_profile || {})}
+      ${yogaAssistView(data.yoga_profile, paid, data.yoga_logs || [])}
+      ${paid ? `
+        ${profileForm(data.profile || {})}
+        ${dashboardView(data.dashboard, data.profile?.display_name)}
+        ${trackingView(data.weights || [], data.sessions || [], data.mobility || [], data.sleep || [], data.fitness || [])}
+      ` : `
+        <section class="tool">
+          <h2>Coaching nutrition et sport</h2>
+          <p>Le profil sauvegardé, le tableau de bord calories et macros, les idées de repas, les exercices adaptés et le suivi du poids et des séances s’ouvrent avec l’accès à vie.</p>
+          <p class="offer-line">Accès à vie • Aucun abonnement</p>
+          <a class="btn btn-primary" href="/acces.html">Voir l’offre</a>
+        </section>
+      `}
     `;
     document.querySelector("#logout-btn").addEventListener("click", async () => {
       await api("/api/logout", { method: "POST", body: "{}" });
       window.location.href = "/compte.html";
     });
+    bindYogaAssist(data.yoga_profile, paid);
+    if (sessionStorage.getItem("yoga-profile-saved") === "1") {
+      const saved = document.querySelector("#yoga-profile-message");
+      if (saved) saved.textContent = "Orientation enregistrée. La suggestion du jour tient compte de ces choix.";
+      sessionStorage.removeItem("yoga-profile-saved");
+    }
+    document.querySelector("#yoga-profile-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const message = document.querySelector("#yoga-profile-message");
+      try {
+        await api("/api/yoga-profile", { method: "PUT", body: JSON.stringify(yogaPayload(event.currentTarget)) });
+        sessionStorage.setItem("yoga-profile-saved", "1");
+        await renderEspace();
+      } catch (error) {
+        message.textContent = error.message;
+      }
+    });
+    const yogaLog = document.querySelector("#yoga-log-form");
+    if (yogaLog) {
+      yogaLog.addEventListener("submit", async (event) => {
+        event.preventDefault();
+        const form = Object.fromEntries(new FormData(event.currentTarget).entries());
+        form.minutes = form.minutes === "" ? null : Number(form.minutes);
+        form.feeling = form.feeling === "" ? null : Number(form.feeling);
+        try {
+          await api("/api/yoga-logs", { method: "POST", body: JSON.stringify(form) });
+          await renderEspace();
+        } catch (error) {
+          document.querySelector("#yoga-log-message").textContent = error.message;
+        }
+      });
+    }
+    if (!paid) return;
     document.querySelector("#profile-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);
