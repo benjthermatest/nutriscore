@@ -195,7 +195,7 @@ export function yogaAnswer(question, profile, paid) {
   if (question === "debuter") {
     return {
       title: "Pour débuter",
-      html: `<p>Ouvrez la <a href="/yoga.html">page yoga gratuite</a>. Faites 8 à 12 minutes : respiration, chat-vache, enfant, relaxation. Pas besoin d’être souple. Si vous avez un compte, enregistrez votre orientation ci-dessus pour que la suggestion du jour suive votre niveau.</p>`,
+      html: `<p>Ouvrez la <a href="/yoga.html">page yoga gratuite</a>. Faites 8 à 12 minutes : respiration, chat-vache, enfant, relaxation. Pas besoin d’être souple. Chaque posture y explique les erreurs à éviter et le risque de blessure. Si vous avez un compte, enregistrez votre orientation ci-dessus pour que la suggestion du jour suive votre niveau.</p>`,
     };
   }
   if (question === "aujourdhui") {

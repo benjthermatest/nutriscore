@@ -1,4 +1,4 @@
-import { cite, fig, sources } from "./helpers.js";
+import { cite, fig, sources, goldenRules, safetyBlock } from "./helpers.js";
 
 function move(id, name, text) {
   return `
@@ -9,6 +9,7 @@ function move(id, name, text) {
         <figcaption>Départ à gauche, arrivée à droite.</figcaption>
       </figure>
       <p>${text}</p>
+      ${safetyBlock(id)}
     </article>`;
 }
 
@@ -24,6 +25,7 @@ export const easyPages = [
       ${fig("/images/maison-salle.jpg", "Exercices maison sans matériel : squat dans un salon, puis banc et haltères pour progresser", "On peut commencer sans matériel, puis ajouter un accessoire simple.")}
       <p>Ces exercices servent à bouger un peu chaque jour, ou à faire une micro-séance de 10 à 15 minutes. Ils ne remplacent pas, à eux seuls, les repères de l’OMS : 150 à 300 minutes d’activité modérée par semaine, et du renforcement au moins 2 jours par semaine. ${cite("oms-ap", "OMS")} Ils aident à démarrer, à couper le temps assis, et à garder une habitude quand la journée est courte. Santé publique France conseille aussi de marcher un peu toutes les 2 heures. ${cite("spf", "Santé publique France")}</p>
       <div class="callout"><strong>Avant de commencer.</strong> Arrêtez en cas de douleur vive, de vertige ou d’essoufflement inhabituel. En cas d’obésité, de maladie, de grossesse ou de reprise après une longue pause, demandez un avis médical.</div>
+      ${goldenRules()}
 
       <nav class="toc" aria-label="Sommaire des petits exercices">
         <strong>Aller à</strong>
@@ -87,6 +89,7 @@ export const easyPages = [
           <li>Répétez 6 à 8 fois si les appuis restent légers.</li>
           <li>Remplacez par de la marche rapide si les genoux, les mollets ou le souffle posent problème.</li>
         </ol>
+        ${safetyBlock("corde-sauter")}
       </section>
 
       <section class="section" id="bureau">
@@ -98,6 +101,10 @@ export const easyPages = [
           <li>Tenez-vous sur un pied 10 secondes près du bureau, pour l’équilibre, surtout après 65 ans. ${cite("oms-ap", "OMS")}</li>
           <li>Ouvrez la poitrine et tournez doucement le haut du dos, sans forcer le cou.</li>
         </ul>
+        ${safetyBlock("squat-chaise")}
+        ${safetyBlock("pompe-mur")}
+        ${safetyBlock("equilibre-un-pied")}
+        ${safetyBlock("ouverture-buste")}
         <p>Ces pauses ne sont pas une séance complète. Elles réduisent le temps assis. La séance, elle, peut être la micro-séance du soir.</p>
       </section>
       ${sources(`${cite("oms-ap", "OMS, 2020")}, ${cite("spf", "Santé publique France")}.`)}
