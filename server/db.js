@@ -20,11 +20,26 @@ create table if not exists site_feedback (
 create index if not exists site_feedback_created_at_idx on site_feedback (created_at desc);
 `;
 
-async function ensureSiteFeedbackTable() {
-  cache.siteFeedbackReady ??= (async () => {
+const MEAL_HABIT_PLANS_SCHEMA = `
+create table if not exists meal_habit_plans (
+  user_id text primary key references users(id),
+  goal text not null,
+  breakfast text not null default '',
+  lunch text not null default '',
+  snacks text not null default '',
+  dinner text not null default '',
+  tags text not null default '[]',
+  exclusions text not null default '',
+  plan_json text not null,
+  updated_at timestamptz not null default now()
+);
+`;
+
+async function ensureSchema(cacheKey, schema) {
+  cache[cacheKey] ??= (async () => {
     if (databaseUrl !== "") {
       cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
-      await cache.dbPool.query(SITE_FEEDBACK_SCHEMA);
+      await cache.dbPool.query(schema);
       return;
     }
     const building =
@@ -36,16 +51,25 @@ async function ensureSiteFeedbackTable() {
       cache.dbLocal = undefined;
       throw error;
     });
-    await (await cache.dbLocal).exec(SITE_FEEDBACK_SCHEMA);
+    await (await cache.dbLocal).exec(schema);
   })().catch((error) => {
-    cache.siteFeedbackReady = undefined;
+    cache[cacheKey] = undefined;
     throw error;
   });
-  await cache.siteFeedbackReady;
+  await cache[cacheKey];
+}
+
+async function ensureSiteFeedbackTable() {
+  await ensureSchema("siteFeedbackReady", SITE_FEEDBACK_SCHEMA);
+}
+
+async function ensureMealHabitPlansTable() {
+  await ensureSchema("mealHabitPlansReady", MEAL_HABIT_PLANS_SCHEMA);
 }
 
 export async function sql(text, params = []) {
   if (/\bsite_feedback\b/i.test(text)) await ensureSiteFeedbackTable();
+  if (/\bmeal_habit_plans\b/i.test(text)) await ensureMealHabitPlansTable();
   if (databaseUrl !== "") {
     cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
     return (await cache.dbPool.query(text, params)).rows;

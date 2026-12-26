@@ -45,11 +45,28 @@ export const accountPages = [
     slug: "espace",
     title: "Mon espace",
     section: "Espace personnel",
-    description: "Profil, orientation yoga, assistance bien-être, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs.",
+    description: "Profil, orientation yoga, assistance bien-être, tableau de bord, régime sur mesure selon vos habitudes, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs.",
     body: `
       <p class="kicker">Espace personnel</p>
       <h1>Mon espace</h1>
       <div class="callout"><strong>Rappel médical.</strong> Les orientations et, avec l’accès complet, le tableau de bord restent informatifs. Ils ne remplacent pas un médecin, surtout en cas d’obésité, de maladie, de grossesse, de trouble alimentaire, de douleur aiguë ou d’objectif de poids important.</div>
+      <p><a href="/espace-personnel.html">Mon régime sur mesure selon ce que je mange déjà</a></p>
+      <div id="espace-root">
+        <p>Chargement de votre espace…</p>
+      </div>
+    `,
+  },
+  {
+    slug: "espace-personnel",
+    title: "Mon régime sur mesure selon ce que je mange déjà",
+    section: "Espace personnel",
+    description: "Espace personnel NutriSport : indiquez vos repas habituels et recevez un régime construit autour de ce que vous mangez déjà.",
+    body: `
+      <p class="kicker">Espace personnel</p>
+      <h1>Mon espace personnel</h1>
+      <p class="lead">Ici, vous pouvez simplement dire ce que vous mangez d’habitude. NutriSport vous propose ensuite un régime réaliste, construit autour de vos goûts.</p>
+      <div class="callout"><strong>Rappel médical.</strong> Les orientations restent informatives. Elles ne remplacent pas un médecin ou un diététicien, surtout en cas d’obésité, de maladie, de grossesse, de trouble alimentaire, de douleur aiguë ou d’objectif de poids important.</div>
+      <p><a href="/espace.html">Voir aussi le suivi complet de l’espace coach</a></p>
       <div id="espace-root">
         <p>Chargement de votre espace…</p>
       </div>

@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /espace.html
+Disallow: /espace-personnel.html
 Disallow: /paiement/
 Disallow: /paiement-succes.html
 Disallow: /paiement-annule.html

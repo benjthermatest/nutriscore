@@ -147,7 +147,7 @@ function layout(page, body) {
     </div>
   </header>
   <main id="contenu">
-    <div class="wrap" ${page.access === "paid" && page.slug !== "espace" ? `data-paid-slug="${page.slug}"` : ""}>
+    <div class="wrap" ${page.access === "paid" && page.slug !== "espace" && page.slug !== "espace-personnel" ? `data-paid-slug="${page.slug}"` : ""}>
       ${body}
     </div>
   </main>
@@ -233,8 +233,9 @@ const paid = {};
 for (const page of pages) {
   const file = page.slug === "index" ? "index.html" : `${page.slug}.html`;
   const paidPage = page.access === "paid";
-  if (paidPage && page.slug !== "espace") paid[page.slug] = page.body;
-  const body = page.slug === "espace"
+  if (paidPage && page.slug !== "espace" && page.slug !== "espace-personnel") paid[page.slug] = page.body;
+  const personalSpace = page.slug === "espace" || page.slug === "espace-personnel";
+  const body = personalSpace
     ? page.body
     : paidPage ? paywall(page) : page.body;
   writeFileSync(join(root, file), layout(page, body));
@@ -271,6 +272,7 @@ writeFileSync(join(root, "public", "robots.txt"), `User-agent: *
 Allow: /
 Disallow: /api/
 Disallow: /espace.html
+Disallow: /espace-personnel.html
 Disallow: /paiement/
 Disallow: /paiement-succes.html
 Disallow: /paiement-annule.html
