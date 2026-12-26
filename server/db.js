@@ -14,9 +14,13 @@ create table if not exists site_feedback (
   pseudo text,
   liked text,
   disliked_or_idea text,
+  disliked text,
+  improvement_ideas text,
   value_for_money text,
   user_id text
 );
+alter table site_feedback add column if not exists disliked text;
+alter table site_feedback add column if not exists improvement_ideas text;
 create index if not exists site_feedback_created_at_idx on site_feedback (created_at desc);
 `;
 
