@@ -47,12 +47,17 @@ function renderFeedbackList(root, items) {
     card.append(meta);
     if (item.page_path) appendText(card, "p", `Page : ${item.page_path}`, "muted");
     if (item.liked) {
-      appendText(card, "h3", "Ce qui a plu");
+      appendText(card, "h3", "Ce que vous avez aimé");
       appendText(card, "p", item.liked);
     }
-    if (item.disliked_or_idea) {
-      appendText(card, "h3", "Idée ou point à améliorer");
-      appendText(card, "p", item.disliked_or_idea);
+    const disliked = item.disliked || item.disliked_or_idea;
+    if (disliked) {
+      appendText(card, "h3", "Ce que vous n’avez pas aimé");
+      appendText(card, "p", disliked);
+    }
+    if (item.improvement_ideas) {
+      appendText(card, "h3", "Vos idées pour améliorer le site");
+      appendText(card, "p", item.improvement_ideas);
     }
     if (item.value_for_money && VALUE_LABELS[item.value_for_money]) {
       appendText(card, "p", `Rapport qualité-prix : ${VALUE_LABELS[item.value_for_money]}`, "muted");
@@ -94,7 +99,8 @@ async function submitFeedback(form, status) {
       headers: { "content-type": "application/json" },
       body: JSON.stringify({
         liked: fieldValue(form, "liked"),
-        disliked_or_idea: fieldValue(form, "disliked_or_idea"),
+        disliked: fieldValue(form, "disliked"),
+        improvement_ideas: fieldValue(form, "improvement_ideas"),
         value_for_money: fieldValue(form, "value_for_money"),
         pseudo: fieldValue(form, "pseudo"),
         page_path: window.location.pathname || "/",

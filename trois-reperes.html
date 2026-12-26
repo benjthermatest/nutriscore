@@ -109,13 +109,16 @@
         <h2 id="feedback-modal-title">Boîte à idées & avis</h2>
         <button class="feedback-close" type="button" data-feedback-close aria-label="Fermer">×</button>
       </div>
-      <p>Un mot sur ce qui vous a plu, une idée, ou un détail à améliorer.</p>
+      <p>Un mot sur ce qui vous a plu, ce qui vous a moins plu, ou une idée pour améliorer le site.</p>
       <form id="feedback-modal-form" class="form-grid feedback-form">
         <label>Ce que vous avez aimé
           <textarea name="liked" rows="2" maxlength="500" placeholder="Facultatif"></textarea>
         </label>
-        <label>Ce que vous n’avez pas aimé ou vos idées d’amélioration
-          <textarea name="disliked_or_idea" rows="3" maxlength="2000" placeholder="Un détail, une gêne, ou une idée concrète"></textarea>
+        <label>Ce que vous n’avez pas aimé
+          <textarea name="disliked" rows="2" maxlength="2000" placeholder="Facultatif"></textarea>
+        </label>
+        <label>Vos idées pour améliorer le site
+          <textarea name="improvement_ideas" rows="3" maxlength="2000" placeholder="Nouvelles rubriques, sujets manquants, conseils ou fonctionnalités que vous aimeriez voir..."></textarea>
         </label>
         <label>Avez-vous eu l’impression d’en avoir pour votre argent ?
           <select name="value_for_money">
