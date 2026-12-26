@@ -103,6 +103,8 @@
         <p><a href="/espace.html">Espace coach personnel</a></p>
         <p><a href="/compte.html">Compte</a></p>
         <p><a class="footer-quiet" href="/publicite">Publicité & Partenariats</a></p>
+        <p><a class="footer-quiet" href="/boite-a-idees.html">Boîte à idées & avis</a></p>
+        <p><a class="footer-quiet" href="https://clairbudget.apps.grok.bot" target="_blank" rel="noopener noreferrer">ClairBudget</a></p>
       </div>
     </div>
     <nav class="footer-themes" aria-label="Thèmes populaires">
@@ -120,5 +122,38 @@
       <a href="/nutrition-generale.html">Nutrition générale</a>
     </nav>
   </footer>
+  <button class="feedback-fab" type="button" data-feedback-open>💡 Boîte à idées & avis</button>
+  <div class="feedback-modal" id="feedback-modal" hidden>
+    <div class="feedback-dialog" role="dialog" aria-modal="true" aria-labelledby="feedback-modal-title">
+      <div class="feedback-dialog-head">
+        <h2 id="feedback-modal-title">Boîte à idées & avis</h2>
+        <button class="feedback-close" type="button" data-feedback-close aria-label="Fermer">×</button>
+      </div>
+      <p>Un mot sur ce qui vous a plu, une idée, ou un détail à améliorer.</p>
+      <form id="feedback-modal-form" class="form-grid feedback-form">
+        <label>Ce que vous avez aimé
+          <textarea name="liked" rows="2" maxlength="500" placeholder="Facultatif"></textarea>
+        </label>
+        <label>Ce que vous n’avez pas aimé ou vos idées d’amélioration
+          <textarea name="disliked_or_idea" rows="3" maxlength="2000" placeholder="Un détail, une gêne, ou une idée concrète"></textarea>
+        </label>
+        <label>Avez-vous eu l’impression d’en avoir pour votre argent ?
+          <select name="value_for_money">
+            <option value="">Facultatif</option>
+            <option value="oui_totalement">Oui, totalement</option>
+            <option value="plutot_oui">Plutôt oui</option>
+            <option value="moyennement">Moyennement</option>
+            <option value="visiteur_gratuit">Visiteur gratuit / pas encore acheté</option>
+          </select>
+        </label>
+        <label>Prénom ou pseudo
+          <input name="pseudo" type="text" maxlength="40" autocomplete="nickname" placeholder="Facultatif">
+        </label>
+        <button class="btn btn-primary" type="submit">Envoyer</button>
+      </form>
+      <p id="feedback-modal-status" class="ad-status" role="status"></p>
+      <p class="feedback-more"><a href="/boite-a-idees.html">Voir la boîte à idées et les messages reçus</a></p>
+    </div>
+  </div>
 </body>
 </html>

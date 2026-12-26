@@ -6,7 +6,46 @@ const databaseUrl = process.env.DATABASE_URL?.trim() ?? "";
 const published = (process.env.CURSOR_APP_ID?.trim() ?? "") !== "";
 const cache = globalThis;
 
+const SITE_FEEDBACK_SCHEMA = `
+create table if not exists site_feedback (
+  id text primary key,
+  created_at timestamptz not null default now(),
+  page_path text,
+  pseudo text,
+  liked text,
+  disliked_or_idea text,
+  value_for_money text,
+  user_id text
+);
+create index if not exists site_feedback_created_at_idx on site_feedback (created_at desc);
+`;
+
+async function ensureSiteFeedbackTable() {
+  cache.siteFeedbackReady ??= (async () => {
+    if (databaseUrl !== "") {
+      cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
+      await cache.dbPool.query(SITE_FEEDBACK_SCHEMA);
+      return;
+    }
+    const building =
+      process.env.npm_lifecycle_event === "build" || process.env.NEXT_PHASE === "phase-production-build";
+    if (published && !building) {
+      throw new Error("DATABASE_URL is not set");
+    }
+    cache.dbLocal ??= startLocal().catch((error) => {
+      cache.dbLocal = undefined;
+      throw error;
+    });
+    await (await cache.dbLocal).exec(SITE_FEEDBACK_SCHEMA);
+  })().catch((error) => {
+    cache.siteFeedbackReady = undefined;
+    throw error;
+  });
+  await cache.siteFeedbackReady;
+}
+
 export async function sql(text, params = []) {
+  if (/\bsite_feedback\b/i.test(text)) await ensureSiteFeedbackTable();
   if (databaseUrl !== "") {
     cache.dbPool ??= new pg.Pool({ connectionString: databaseUrl, max: 5 });
     return (await cache.dbPool.query(text, params)).rows;

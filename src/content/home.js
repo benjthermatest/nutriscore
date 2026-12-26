@@ -155,6 +155,13 @@ export const homePages = [
         <p><a href="/faq.html">Voir la FAQ complète</a></p>
       </section>
 
+      <section class="section companion-card" id="clairbudget">
+        <p class="kicker">Un coup de pouce à côté</p>
+        <h2>Se sentir bien, aussi dans sa tête</h2>
+        <p>Prendre soin de son corps avec le sport et la nutrition, c’est déjà beaucoup. Pour se sentir bien dans sa tête et plus serein au quotidien, maîtriser son budget et son argent aide aussi.</p>
+        <p><a class="btn btn-secondary" href="https://clairbudget.apps.grok.bot" target="_blank" rel="noopener noreferrer">Découvrir ClairBudget</a></p>
+      </section>
+
       <section class="section grid cols-2">
         <article class="card">
           <h2>Ce que disent les repères publics</h2>

@@ -350,6 +350,51 @@ export async function handleApi(request) {
     });
   }
 
+  if (url.pathname === "/api/feedback" && request.method === "GET") {
+    const rows = await sql(
+      `select id, created_at, page_path, pseudo, liked, disliked_or_idea, value_for_money
+       from site_feedback
+       order by created_at desc
+       limit 100`,
+    );
+    return json(200, {
+      items: rows.map((row) => ({
+        id: row.id,
+        created_at: row.created_at instanceof Date ? row.created_at.toISOString() : String(row.created_at),
+        page_path: row.page_path || "",
+        pseudo: row.pseudo || "",
+        liked: row.liked || "",
+        disliked_or_idea: row.disliked_or_idea || "",
+        value_for_money: row.value_for_money || "",
+      })),
+    });
+  }
+
+  if (url.pathname === "/api/feedback" && request.method === "POST") {
+    if (limited(`fb:${clientKey(request)}`)) return json(429, { error: "Trop de messages. Réessayez plus tard." });
+    const body = await readJson(request);
+    const liked = String(body.liked || "").trim().slice(0, 500);
+    const disliked = String(body.disliked_or_idea || "").trim().slice(0, 2000);
+    const pseudo = String(body.pseudo || "").trim().slice(0, 40);
+    const valueForMoney = ["oui_totalement", "plutot_oui", "moyennement", "visiteur_gratuit"].includes(body.value_for_money)
+      ? body.value_for_money
+      : "";
+    let pagePath = String(body.page_path || "").trim().slice(0, 200);
+    if (!pagePath.startsWith("/") || pagePath.startsWith("//") || /[\s\\]/.test(pagePath)) pagePath = "/";
+    if (liked.length < 2 && disliked.length < 2) {
+      return json(400, { error: "Écrivez au moins un avis ou une idée, en quelques mots." });
+    }
+    await sql(
+      `insert into site_feedback (id, page_path, pseudo, liked, disliked_or_idea, value_for_money, user_id)
+       values ($1, $2, $3, $4, $5, $6, $7)`,
+      [randomUUID(), pagePath, pseudo || null, liked || null, disliked || null, valueForMoney || null, user?.id || null],
+    );
+    return json(201, {
+      ok: true,
+      message: "Merci, votre message a bien été enregistré.",
+    });
+  }
+
   if (url.pathname === "/api/checkout" && request.method === "POST") {
     if (!user) return json(401, { error: "Connectez-vous pour payer." });
     if (user.has_paid) return json(200, { url: "/espace.html" });
