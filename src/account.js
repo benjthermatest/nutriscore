@@ -1,4 +1,5 @@
 import { bindYogaAssist, yogaAssistView, yogaProfileForm } from "./yoga-coach.js";
+import { bindMealHabits, mealHabitsView } from "./meal-habits.js";
 
 const espaceRoot = document.querySelector("#espace-root");
 
@@ -246,6 +247,10 @@ async function renderEspace() {
     const data = await api("/api/me");
     root.hidden = false;
     const paid = Boolean(data.has_paid);
+    let mealHabits = { saved: false, suggested_goal: "", habits: null, plan: null };
+    if (paid) {
+      mealHabits = await api("/api/meal-habits").catch(() => mealHabits);
+    }
     root.innerHTML = `
       <p>Connecté avec ${escapeHtml(data.email)}. <button class="btn btn-secondary" id="logout-btn" type="button">Se déconnecter</button></p>
       ${yogaProfileForm(data.yoga_profile || {})}
@@ -253,6 +258,7 @@ async function renderEspace() {
       ${paid ? `
         ${profileForm(data.profile || {})}
         ${dashboardView(data.dashboard, data.profile?.display_name)}
+        ${mealHabitsView(mealHabits, data.profile || {})}
         ${trackingView(data.weights || [], data.sessions || [], data.mobility || [], data.sleep || [], data.fitness || [])}
       ` : `
         <section class="tool">
@@ -300,6 +306,7 @@ async function renderEspace() {
       });
     }
     if (!paid) return;
+    bindMealHabits(api);
     document.querySelector("#profile-form").addEventListener("submit", async (event) => {
       event.preventDefault();
       const form = new FormData(event.currentTarget);

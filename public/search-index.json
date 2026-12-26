@@ -431,6 +431,13 @@
     "section": "Accès complet",
     "url": "/espace.html",
     "headings": "Mon espace",
-    "text": "Profil, orientation yoga, assistance bien-être, tableau de bord, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs."
+    "text": "Profil, orientation yoga, assistance bien-être, tableau de bord, régime sur mesure selon vos habitudes, suivi du poids, des séances, de la douleur, de la mobilité, du sommeil et des bilans sportifs."
+  },
+  {
+    "title": "Mon régime sur mesure selon ce que je mange déjà",
+    "section": "Accès complet",
+    "url": "/espace-personnel.html",
+    "headings": "Mon régime sur mesure selon ce que je mange déjà",
+    "text": "Espace personnel NutriSport : indiquez vos repas habituels et recevez un régime construit autour de ce que vous mangez déjà."
   }
 ]

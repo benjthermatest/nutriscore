@@ -1,6 +1,7 @@
 import { randomBytes, randomUUID, scrypt as scryptCb, timingSafeEqual, createHash } from "node:crypto";
 import { promisify } from "node:util";
 import { sql } from "./db.js";
+import { generateMealPlan, habitsFromBody, profileGoalToMealGoal } from "./meal-habits.js";
 import { buildDashboard } from "./plan.js";
 import { paidContent } from "./paid-content.js";
 import { createCheckout, retrieveSession, sessionPaidFor, stripeKey, verifyWebhook, webhookSecret } from "./stripe.js";
@@ -434,6 +435,80 @@ export async function handleApi(request) {
 
   if (!user) return json(401, { error: "Non connecté." });
   if (!user.has_paid) return json(402, { error: "L’espace coach personnel fait partie de l’accès complet." });
+
+  if (url.pathname === "/api/meal-habits" && request.method === "GET") {
+    const profiles = await sql("select goal from profiles where user_id = $1", [user.id]);
+    const suggestedGoal = profileGoalToMealGoal(profiles[0]?.goal);
+    const rows = await sql(
+      `select goal, breakfast, lunch, snacks, dinner, tags, exclusions, plan_json, updated_at
+       from meal_habit_plans where user_id = $1`,
+      [user.id],
+    );
+    if (!rows[0]) {
+      return json(200, { saved: false, suggested_goal: suggestedGoal, habits: null, plan: null });
+    }
+    let tags = [];
+    try {
+      tags = JSON.parse(rows[0].tags || "[]");
+    } catch {
+      tags = [];
+    }
+    let plan = null;
+    try {
+      plan = JSON.parse(rows[0].plan_json);
+    } catch {
+      plan = null;
+    }
+    return json(200, {
+      saved: true,
+      suggested_goal: suggestedGoal,
+      habits: {
+        goal: rows[0].goal,
+        breakfast: rows[0].breakfast || "",
+        lunch: rows[0].lunch || "",
+        snacks: rows[0].snacks || "",
+        dinner: rows[0].dinner || "",
+        tags,
+        exclusions: rows[0].exclusions || "",
+      },
+      plan,
+      updated_at: rows[0].updated_at instanceof Date ? rows[0].updated_at.toISOString() : String(rows[0].updated_at || ""),
+    });
+  }
+
+  if (url.pathname === "/api/meal-habits" && request.method === "POST") {
+    const habits = habitsFromBody(await readJson(request));
+    if (!habits) {
+      return json(400, { error: "Indiquez un objectif et au moins un repas habituel ou un aliment coché." });
+    }
+    const plan = generateMealPlan(habits);
+    await sql(
+      `insert into meal_habit_plans (user_id, goal, breakfast, lunch, snacks, dinner, tags, exclusions, plan_json, updated_at)
+       values ($1, $2, $3, $4, $5, $6, $7, $8, $9, now())
+       on conflict (user_id) do update set
+         goal = excluded.goal,
+         breakfast = excluded.breakfast,
+         lunch = excluded.lunch,
+         snacks = excluded.snacks,
+         dinner = excluded.dinner,
+         tags = excluded.tags,
+         exclusions = excluded.exclusions,
+         plan_json = excluded.plan_json,
+         updated_at = now()`,
+      [
+        user.id,
+        habits.goal,
+        habits.breakfast,
+        habits.lunch,
+        habits.snacks,
+        habits.dinner,
+        JSON.stringify(habits.tags),
+        habits.exclusions,
+        JSON.stringify(plan),
+      ],
+    );
+    return json(200, { ok: true, saved: true, habits, plan });
+  }
 
   if (url.pathname === "/api/profile" && request.method === "PUT") {
     const profile = profileFrom(await readJson(request));

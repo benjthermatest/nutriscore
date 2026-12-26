@@ -445,6 +445,39 @@ body.feedback-open .feedback-fab { visibility: hidden; }
   border-radius: 12px;
 }
 .log-list { padding-left: 1.1rem; }
+.meal-span { grid-column: 1 / -1; }
+.meal-habits textarea { min-height: 4.4rem; }
+.food-tags {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  min-width: 0;
+}
+.food-tags legend { font-weight: 800; padding: 0 0.3rem; }
+.food-tag-list { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.food-tag {
+  border: 1px solid var(--line);
+  background: var(--field);
+  color: var(--teal-dark);
+  border-radius: 999px;
+  padding: 0.4rem 0.75rem;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.food-tag[aria-pressed="true"] {
+  border-color: var(--teal);
+  background: #e7f3f1;
+}
+.meal-plan {
+  margin-top: 1rem;
+  background: #efe6d4;
+  border-radius: 14px;
+  padding: 1rem;
+}
+.meal-plan h3, .meal-plan h4 { margin-bottom: 0.35rem; }
+.meal-day { padding-left: 1.1rem; }
+.meal-day li { margin: 0.45rem 0; }
 .badge {
   display: inline-block;
   margin: 0 0 0.4rem;

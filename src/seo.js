@@ -163,6 +163,10 @@ const seo = {
     title: "Espace coach personnel : suivi nutrition et sport",
     description: "Espace personnel de coaching sportif et nutritionnel : profil, calories, macros, repas et suivi des séances.",
   },
+  "espace-personnel": {
+    title: "Mon régime sur mesure selon ce que je mange déjà",
+    description: "Dans votre espace personnel NutriSport, indiquez vos repas habituels et recevez un régime réaliste construit autour de vos goûts.",
+  },
   acces: {
     title: "Accès complet NutriSport : 20 € qu'une seule fois — accès à vie",
     description: "Débloquer les guides et le coaching sportif et nutritionnel en ligne à 20 € qu'une seule fois — accès à vie, sans abonnement.",
@@ -253,7 +257,7 @@ const seo = {
   },
 };
 
-export const NOINDEX = new Set(["espace", "paiement-succes", "paiement-annule"]);
+export const NOINDEX = new Set(["espace", "espace-personnel", "paiement-succes", "paiement-annule"]);
 
 export function seoFor(page) {
   return seo[page.slug] || { title: `${page.title} · NutriSport`, description: page.description };
