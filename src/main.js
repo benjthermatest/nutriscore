@@ -1,5 +1,6 @@
 import "./account.js";
 import "./access.js";
+import "./feedback.js";
 import { bindFitnessTests } from "./tests.js";
 
 const navToggle = document.querySelector(".nav-toggle");

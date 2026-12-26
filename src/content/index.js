@@ -9,6 +9,7 @@ import { easyPages } from "./faciles.js";
 import { accountPages } from "./compte.js";
 import { freePages } from "./gratuit.js";
 import { publicitePages } from "./publicite.js";
+import { feedbackPages } from "./feedback.js";
 import { modulePages } from "./modules.js";
 import { generalNutritionPages } from "./nutrition-generale.js";
 import { testPages } from "./tests.js";
@@ -19,6 +20,7 @@ export const pages = [
   ...homePages,
   ...freePages,
   ...publicitePages,
+  ...feedbackPages,
   ...modulePages,
   ...testPages,
   ...yogaPages,

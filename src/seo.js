@@ -179,6 +179,10 @@ const seo = {
     title: "Publicité & Partenariats | NutriSport",
     description: "Proposer une publicité ou un partenariat sur la partie gratuite de NutriSport. Chaque demande est étudiée avant validation.",
   },
+  "boite-a-idees": {
+    title: "Boîte à idées & avis | NutriSport",
+    description: "Partager un avis, une idée d’amélioration ou un retour sur NutriSport. Les messages aident à faire évoluer le site.",
+  },
   "mal-de-dos": {
     title: "Mal de dos, lombalgie et posture bureau | NutriSport",
     description: "Aperçu sur le mal de dos et la lombalgie : rester actif, posture au bureau, mobilité, et test interactif. Consultez en cas de douleur forte ou persistante.",

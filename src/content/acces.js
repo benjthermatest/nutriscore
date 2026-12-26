@@ -11,6 +11,7 @@ export const FREE_SLUGS = new Set([
   "paiement-succes",
   "paiement-annule",
   "publicite",
+  "boite-a-idees",
   "mal-de-dos",
   "sommeil",
   "tests-sportifs",
