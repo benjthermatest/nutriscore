@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>/budget-gratuit.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/calculateur.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/astuces-economies.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/impots-apercu.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/epargne-apercu.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/prets.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/logement</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>/prets-complets.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/logement-complets.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/epargne-complets.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/acces.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>/guides-complets.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/impots-complets.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/modeles-lettres.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
+  <url><loc>/boite-a-idees</loc><changefreq>weekly</changefreq><priority>0.4</priority></url>
+</urlset>

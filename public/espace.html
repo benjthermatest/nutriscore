@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Espace personnel — ClairBudget</title>
+  <meta property="og:title" content="ClairBudget">
+  <meta name="description" content="Créez un compte ClairBudget gratuit, choisissez votre pays et votre situation, et utilisez l’assistant. Aucune connexion bancaire.">
+  <meta name="robots" content="noindex">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Mis à jour régulièrement</span>
+      <p class="eyebrow">Espace personnel</p>
+      <h1>Votre espace, sans connexion bancaire</h1>
+      <p class="lead">Le compte est gratuit. Il sert à retenir votre pays, votre situation et, avec l’accès complet, votre suivi de budget.</p>
+    </section>
+
+    <div id="espace-flash" class="flash" hidden></div>
+
+    <section id="auth-panel" class="grid-2">
+      <form class="card" id="register-form">
+        <h2>Créer un compte</h2>
+        <label for="reg-email">E-mail</label>
+        <input id="reg-email" type="email" autocomplete="email" required>
+        <label for="reg-password">Mot de passe</label>
+        <input id="reg-password" type="password" autocomplete="new-password" minlength="8" required>
+        <p class="help">8 caractères minimum. Le mot de passe est haché, jamais stocké en clair.</p>
+        <div class="actions"><button class="btn btn-sage" type="submit">Créer mon compte</button></div>
+      </form>
+      <form class="card" id="login-form">
+        <h2>Déjà inscrit</h2>
+        <label for="login-email">E-mail</label>
+        <input id="login-email" type="email" autocomplete="email" required>
+        <label for="login-password">Mot de passe</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <div class="actions"><button class="btn" type="submit">Me connecter</button></div>
+      </form>
+    </section>
+
+    <section id="member-panel" hidden>
+      <div class="card">
+        <h2>Profil</h2>
+        <p id="hello" class="muted"></p>
+        <form id="profile-form">
+          <div class="form-row">
+            <div>
+              <label for="country">Pays</label>
+              <select id="country" required>
+                <option value="">Choisir</option>
+                <option value="FR">France</option>
+                <option value="BE">Belgique</option>
+              </select>
+            </div>
+            <div>
+              <label for="situation">Situation</label>
+              <select id="situation" required>
+                <option value="">Choisir</option>
+                <option value="seul">Seul</option>
+                <option value="couple">En couple</option>
+                <option value="famille">Famille</option>
+                <option value="etudiant">Étudiant</option>
+                <option value="salarie">Salarié</option>
+                <option value="independant">Indépendant</option>
+              </select>
+            </div>
+          </div>
+          <label for="goal">Objectif prioritaire</label>
+          <select id="goal" required>
+            <option value="">Choisir</option>
+            <option value="budget">Organiser mon budget</option>
+            <option value="decouvert">Sortir du découvert</option>
+            <option value="factures">Réduire mes factures</option>
+            <option value="impots">Préparer mes impôts</option>
+            <option value="epargne">Construire une épargne de sécurité</option>
+          </select>
+          <div class="actions">
+            <button class="btn btn-sage" type="submit">Enregistrer le profil</button>
+            <button class="btn btn-ghost" id="logout-btn" type="button">Me déconnecter</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card" style="margin-top:16px">
+        <h2>Assistant ClairBudget</h2>
+        <p>Choisissez une question fréquente, ou écrivez la vôtre. L’assistant tient compte de votre pays et de votre situation.</p>
+        <div class="actions" id="topic-buttons"></div>
+        <label for="question">Votre question</label>
+        <input id="question" maxlength="500" placeholder="Exemple : comment réduire mes factures ce mois-ci ?">
+        <div class="actions"><button class="btn" id="ask-btn" type="button">Demander à l’assistant</button></div>
+        <div id="assistant-answer" class="assistant-answer" hidden></div>
+      </div>
+
+      <div id="locked-dash" class="card" style="margin-top:16px" hidden>
+        <h2>Tableau de bord</h2>
+        <p>Le suivi du budget, des abonnements, de l’épargne et des check-lists impôts se débloque avec l’accès complet.</p>
+        <a class="btn" href="/acces.html">Voir l'offre</a>
+      </div>
+
+      <div id="dashboard" hidden>
+        <div class="card" style="margin-top:16px">
+          <h2>Budget du mois</h2>
+          <label for="budget-month">Mois</label>
+          <input id="budget-month" type="month">
+          <form id="budget-form" class="form-row">
+            <div>
+              <label for="budget-category">Catégorie</label>
+              <input id="budget-category" required placeholder="Courses, logement…">
+            </div>
+            <div>
+              <label for="budget-label">Libellé</label>
+              <input id="budget-label" required>
+            </div>
+            <div>
+              <label for="budget-amount">Montant</label>
+              <input id="budget-amount" inputmode="decimal" required>
+            </div>
+          </form>
+          <div class="actions"><button class="btn btn-sage" id="budget-add" type="button">Ajouter la ligne</button></div>
+          <div class="table-wrap"><table class="table" id="budget-table"></table></div>
+          <p>Total du mois : <strong id="budget-total">—</strong></p>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Abonnements</h2>
+          <p>Coût annuel total : <strong id="subs-annual">—</strong></p>
+          <form id="sub-form" class="form-row">
+            <div>
+              <label for="sub-name">Nom</label>
+              <input id="sub-name" required>
+            </div>
+            <div>
+              <label for="sub-amount">Montant</label>
+              <input id="sub-amount" inputmode="decimal" required>
+            </div>
+            <div>
+              <label for="sub-period">Période</label>
+              <select id="sub-period">
+                <option value="mensuel">Mensuel</option>
+                <option value="annuel">Annuel</option>
+              </select>
+            </div>
+          </form>
+          <div class="actions"><button class="btn btn-sage" id="sub-add" type="button">Ajouter l’abonnement</button></div>
+          <div class="table-wrap"><table class="table" id="sub-table"></table></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Objectifs d’épargne</h2>
+          <p class="help">Modèles prêts à l’emploi. Ils remplissent le formulaire ; vous fixez ensuite le montant.</p>
+          <div class="actions" id="goal-presets">
+            <button class="btn btn-ghost" type="button" data-category="retraite" data-name="Épargne-pension / Retraite">Épargne-pension / Retraite</button>
+            <button class="btn btn-ghost" type="button" data-category="sante" data-name="Épargne santé">Épargne santé</button>
+            <button class="btn btn-ghost" type="button" data-category="deces" data-name="Épargne décès / Prévoyance">Épargne décès / Prévoyance</button>
+          </div>
+          <form id="goal-form" class="form-row">
+            <div>
+              <label for="goal-category">Catégorie</label>
+              <select id="goal-category">
+                <option value="securite">Épargne de sécurité</option>
+                <option value="retraite">Épargne-pension / Retraite</option>
+                <option value="sante">Épargne santé</option>
+                <option value="deces">Épargne décès / Prévoyance</option>
+                <option value="autre">Autre</option>
+              </select>
+            </div>
+            <div>
+              <label for="goal-name">Objectif</label>
+              <input id="goal-name" required>
+            </div>
+            <div>
+              <label for="goal-target">Montant visé</label>
+              <input id="goal-target" inputmode="decimal" required>
+            </div>
+            <div>
+              <label for="goal-current">Déjà de côté</label>
+              <input id="goal-current" inputmode="decimal" value="0">
+            </div>
+          </form>
+          <div class="actions"><button class="btn btn-sage" id="goal-add" type="button">Ajouter l’objectif</button></div>
+          <div id="goal-list"></div>
+        </div>
+
+        <div class="card" style="margin-top:16px">
+          <h2>Check-lists impôts enregistrées</h2>
+          <p>Les cases cochées dans le guide impôts sont conservées ici.</p>
+          <ul id="saved-checks" class="steps"></ul>
+          <div class="actions">
+            <a class="btn btn-ghost" href="/guides-complets.html">Guides complets</a>
+            <a class="btn btn-ghost" href="/impots-complets.html">Guide impôts</a>
+            <a class="btn btn-ghost" href="/modeles-lettres.html">Modèles de lettres</a>
+            <a class="btn btn-ghost" href="/epargne-complets.html">Guides épargne</a>
+            <a class="btn btn-ghost" href="/prets.html">Aperçu prêts</a>
+            <a class="btn btn-ghost" href="/prets-complets.html">Guide prêts</a>
+            <a class="btn btn-ghost" href="/logement">Aperçu logement</a>
+            <a class="btn btn-ghost" href="/logement-complets.html">Guide logement</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/espace.js"></script>
+</body>
+</html>

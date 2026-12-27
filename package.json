@@ -1,0 +1,22 @@
+{
+  "name": "clairbudget",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ClairBudget — Guide budget, économies du quotidien et impôts, France et Belgique",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "node scripts/migrate.mjs",
+    "verify": "node scripts/verify.mjs"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.3.14",
+    "express": "^4.21.2",
+    "pg": "^8.16.3",
+    "stripe": "^18.5.0"
+  }
+}

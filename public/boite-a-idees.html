@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Boîte à idées & avis — ClairBudget</title>
+  <meta name="description" content="Partagez ce que vous avez aimé, une idée d’amélioration ou un avis sur ClairBudget.">
+  <meta property="og:title" content="Boîte à idées & avis — ClairBudget">
+  <meta property="og:description" content="Un espace simple pour lire et laisser un avis sur ClairBudget.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="/boite-a-idees">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Vos retours comptent</span>
+      <p class="eyebrow">Boîte à idées & avis</p>
+      <h1>Dites-nous ce qui aide, et ce qui peut mieux faire</h1>
+      <p class="lead">Un message court suffit. Les avis publiés ici sont relus pour améliorer ClairBudget, sans exposer d’adresse e-mail.</p>
+    </section>
+
+    <section class="section grid-2 feedback-layout">
+      <article class="card">
+        <h2>Laisser un avis</h2>
+        <div id="feedback-page-form"></div>
+      </article>
+      <article class="card">
+        <h2>Avis récents</h2>
+        <p class="muted" id="feedback-empty">Chargement des avis…</p>
+        <div id="feedback-list" class="feedback-list"></div>
+      </article>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/feedback.js"></script>
+</body>
+</html>

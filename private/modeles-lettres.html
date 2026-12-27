@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Modèles de lettres — ClairBudget</title>
+  <meta property="og:title" content="ClairBudget">
+  <meta name="description" content="Modèles de lettres ClairBudget pour résilier, négocier, demander un échéancier ou contester une facture, en France et en Belgique.">
+  <meta name="robots" content="noindex">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Mis à jour régulièrement</span>
+      <p class="eyebrow">Accès complet</p>
+      <h1>Modèles de lettres prêts à copier</h1>
+      <p class="lead">Complétez les champs, relisez, puis copiez le texte. Adaptez toujours la lettre à votre contrat et aux délais indiqués.</p>
+    </section>
+
+    <section class="section card">
+      <h2>Comment utiliser une lettre sans se tromper</h2>
+      <p>Une lettre utile nomme le contrat, la demande et la date. En France, une résiliation d’assurance se prépare souvent avec l’échéance et le motif prévu par le contrat ou par la loi applicable. En Belgique, le préavis et le mode d’envoi comptent autant que le texte. Envoyez de façon à garder une preuve : recommandé, espace client, ou e-mail avec accusé. Une lettre copiée sans référence de contrat est souvent classée sans suite.</p>
+      <ol class="steps">
+        <li>Choisissez le modèle qui correspond à la démarche, France ou Belgique.</li>
+        <li>Recopiez la référence exacte figurant sur le contrat ou la facture.</li>
+        <li>Indiquez un motif court et une date, sans menacer ni inventer un droit.</li>
+        <li>Relisez le préavis avant d’envoyer.</li>
+        <li>Conservez la preuve d’envoi et la réponse.</li>
+      </ol>
+      <div class="duo">
+        <aside class="callout callout-pieges">
+          <h3>Pièges à éviter</h3>
+          <ul>
+            <li>Résilier une assurance par simple appel, sans écrit ni confirmation.</li>
+            <li>Envoyer la lettre après la date limite, puis croire que le contrat s’arrête quand même.</li>
+            <li>Utiliser le modèle France en Belgique, ou l’inverse, sans relire le préavis local.</li>
+            <li>Demander un échéancier sans proposer un montant tenable. Le créancier refuse alors plus facilement.</li>
+            <li>Contester une facture sans joindre le numéro, le montant et la pièce.</li>
+          </ul>
+        </aside>
+        <aside class="callout callout-check">
+          <h3>Points à vérifier / valider avant d'agir</h3>
+          <ol>
+            <li>Relisez le contrat : référence, échéance, préavis, adresse d’envoi.</li>
+            <li>Vérifiez que la nouvelle couverture est acceptée avant de résilier une assurance.</li>
+            <li>Adaptez le modèle à votre pays et à votre situation.</li>
+            <li>Envoyez avec une preuve, et notez la date.</li>
+            <li>Suivez la réponse. Sans confirmation, relancez par écrit.</li>
+          </ol>
+          <p class="help">Si le contrat est complexe, ou si un litige est déjà ouvert, faites relire la lettre par l’assureur, le fournisseur ou, selon le cas, un conseiller. Ce modèle ne remplace pas un conseil juridique.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="card">
+      <label for="modele">Modèle</label>
+      <select id="modele">
+        <option value="resil-fr">Résiliation d’assurance ou d’abonnement — France</option>
+        <option value="resil-be">Résiliation d’assurance ou d’abonnement — Belgique</option>
+        <option value="frais">Demande de remise de frais bancaires</option>
+        <option value="nego">Renégociation de contrat</option>
+        <option value="echeancier">Demande d’échéancier</option>
+        <option value="facture">Réclamation sur une facture</option>
+      </select>
+      <div class="form-row">
+        <div><label for="nom">Votre nom</label><input id="nom"></div>
+        <div><label for="adresse">Votre adresse</label><input id="adresse"></div>
+        <div><label for="destinataire">Destinataire</label><input id="destinataire"></div>
+        <div><label for="reference">Référence client ou contrat</label><input id="reference"></div>
+        <div><label for="ville">Ville</label><input id="ville"></div>
+        <div><label for="date">Date</label><input id="date" type="date"></div>
+      </div>
+      <label for="detail">Précision utile</label>
+      <input id="detail" placeholder="Motif, montant contesté, date d’échéance…">
+      <div class="actions">
+        <button class="btn btn-sage" id="copy-btn" type="button">Copier</button>
+      </div>
+      <p id="copy-status" class="help" hidden></p>
+      <pre class="letter-preview" id="letter"></pre>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/site.js"></script>
+  <script src="/membre/lettres.js"></script>
+</body>
+</html>

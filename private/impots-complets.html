@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Guide impôts France et Belgique — ClairBudget</title>
+  <meta property="og:title" content="ClairBudget">
+  <meta name="description" content="Guide pratique impôts France sur impots.gouv.fr et Belgique sur Tax-on-web / MyMinfin, avec comparateur de frais et check-lists.">
+  <meta name="robots" content="noindex">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Mis à jour régulièrement</span>
+      <p class="eyebrow">Accès complet</p>
+      <h1>Guide pratique impôts France et Belgique</h1>
+      <p class="lead">Un parcours pas à pas. Les montants officiels évoluent : utilisez ce guide pour ne rien oublier, puis vérifiez les chiffres de l’année sur le site de l’administration.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab" type="button" role="tab" aria-selected="true" data-tab="fr">France — impots.gouv.fr</button>
+      <button class="tab" type="button" role="tab" aria-selected="false" data-tab="be">Belgique — Tax-on-web / MyMinfin</button>
+    </div>
+
+    <section class="panel" id="panel-fr">
+      <article class="card">
+        <h2>Pas-à-pas France</h2>
+        <ol class="steps">
+          <li>Connectez-vous à votre espace sur impots.gouv.fr et vérifiez l’adresse, la situation de famille et les personnes à charge.</li>
+          <li>Contrôlez les salaires, pensions et autres revenus préremplis. Corrigez ce qui est inexact avant d’ajouter des réductions.</li>
+          <li>Pour chaque membre salarié, comparez l’abattement automatique de 10 % avec les frais réels justifiés.</li>
+          <li>Ajoutez les réductions et crédits auxquels vous pouvez prétendre, pièces à l’appui.</li>
+          <li>Relisez, signez, puis conservez l’avis et les justificatifs.</li>
+        </ol>
+        <p>Parcours concret : avant d’ouvrir la déclaration, posez à côté de vous l’avis de l’année précédente, les bulletins de salaire de décembre, et les reçus de dons ou de garde. Corrigez d’abord ce qui est prérempli. N’ajoutez une réduction qu’ensuite. Si la situation a changé en cours d’année — mariage, Pacs, naissance, séparation — vérifiez que l’état civil et le rattachement des enfants correspondent à la réalité au 1er janvier, selon les règles de l’année.</p>
+      </article>
+
+      <article class="card section">
+        <h2>Frais réels ou abattement de 10 %</h2>
+        <p>L’abattement de 10 % s’applique automatiquement, avec un minimum et un plafond fixés chaque année. Pour la déclaration 2026 des revenus 2025, les repères publiés étaient un minimum de 509 et un plafond de 14 555 par personne. Vérifiez les montants de la campagne en cours.</p>
+        <p>Les frais réels ne se choisissent que s’ils dépassent cet abattement, s’ils sont professionnels, payés dans l’année et justifiés. Les deux régimes ne se cumulent pas pour une même personne.</p>
+        <div class="form-row">
+          <div>
+            <label for="salaire">Salaire net imposable annuel</label>
+            <input id="salaire" inputmode="decimal">
+          </div>
+          <div>
+            <label for="frais">Frais réels justifiés</label>
+            <input id="frais" inputmode="decimal">
+          </div>
+        </div>
+        <div class="actions"><button class="btn btn-sage" id="compare-fr" type="button">Comparer</button></div>
+        <p id="compare-fr-result" class="note" hidden></p>
+      </article>
+
+      <article class="card section">
+        <h2>Réductions et crédits souvent oubliés</h2>
+        <ul class="steps">
+          <li><strong>Dons.</strong> Conservez les reçus. Le taux dépend de l’organisme bénéficiaire.</li>
+          <li><strong>Garde d’enfants.</strong> Les frais de garde hors domicile peuvent ouvrir un crédit, sous conditions d’âge et de justificatifs.</li>
+          <li><strong>Emploi à domicile.</strong> Ménage, soutien scolaire ou aide à domicile peuvent ouvrir un crédit, selon les règles de l’année.</li>
+          <li><strong>Scolarité.</strong> Une réduction peut exister pour un enfant au collège, au lycée ou dans l’enseignement supérieur, selon le niveau.</li>
+          <li><strong>Cotisations syndicales.</strong> Elles peuvent ouvrir un crédit d’impôt, sur attestation.</li>
+        </ul>
+        <p>Un oubli fréquent : le reçu arrive en mars, la déclaration est validée en mai, et le reçu reste dans un tiroir. Rangez chaque pièce dans un dossier de l’année, papier ou numérique, avant d’ouvrir impots.gouv.fr.</p>
+      </article>
+
+      <article class="card section">
+        <h2>Check-list avant validation</h2>
+        <ul class="check-list" id="checks-fr"></ul>
+        <div class="duo">
+          <aside class="callout callout-pieges">
+            <h3>Pièges à éviter</h3>
+            <ul>
+              <li>Cumuler, pour une même personne, l’abattement de 10 % et les frais réels.</li>
+              <li>Déduire un trajet domicile-travail sans justificatif de distance, de mode de transport ou de frais réels.</li>
+              <li>Déclarer un enfant à charge alors qu’il est rattaché à l’autre parent.</li>
+              <li>Oublier un revenu foncier, une pension ou un compte à l’étranger lorsqu’une déclaration spécifique est exigée.</li>
+              <li>Modifier le taux de prélèvement à la source sans regarder le revenu réel de l’année.</li>
+            </ul>
+          </aside>
+          <aside class="callout callout-check">
+            <h3>Points à vérifier / valider avant d'agir</h3>
+            <ol>
+              <li>Relisez l’avis précédent et la déclaration préremplie ligne à ligne.</li>
+              <li>Vérifiez personnes à charge, pensions alimentaires et changements de situation.</li>
+              <li>Comparez frais réels et abattement, justificatifs en main.</li>
+              <li>Cochez chaque réduction seulement si le reçu est conservé.</li>
+              <li>Après l’avis, vérifiez le montant, la date de paiement et le taux de prélèvement.</li>
+            </ol>
+            <p class="help">Pour un bien immobilier, une séparation ou un revenu complexe, faites valider la déclaration par l’administration fiscale ou un professionnel du chiffre.</p>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="panel" id="panel-be" hidden>
+      <article class="card">
+        <h2>Pas-à-pas Belgique</h2>
+        <ol class="steps">
+          <li>Ouvrez MyMinfin et Tax-on-web. Les revenus belges sont souvent déjà préremplis à partir des fiches.</li>
+          <li>L’impôt des personnes physiques combine des règles fédérales et des règles régionales. La région compétente dépend en principe du domicile.</li>
+          <li>Vérifiez la quotité exemptée : une partie du revenu n’est pas imposée, et elle peut être majorée pour personnes à charge.</li>
+          <li>Les frais professionnels forfaitaires s’appliquent automatiquement si vous n’indiquez rien. Les frais réels ne se justifient que s’ils dépassent ce forfait.</li>
+          <li>Ajoutez les réductions, puis validez dans le délai affiché.</li>
+        </ol>
+        <p>Repères utiles, à revérifier chaque année : pour les travailleurs, le forfait de frais professionnels est un pourcentage des revenus, plafonné. Les dirigeants et le conjoint aidant ont des règles distinctes.</p>
+        <p>Parcours concret : ouvrez d’abord les fiches, pas la case des réductions. Une fiche 281.10 ou 281.20 mal reprise fausse tout le calcul. Ensuite seulement, vérifiez la quotité exemptée, les enfants à charge, puis les réductions. Si vous êtes marié ou cohabitant légal, contrôlez aussi la façon dont les revenus sont répartis dans la déclaration commune.</p>
+      </article>
+
+      <article class="card section">
+        <h2>Wallonie, Bruxelles, Flandre</h2>
+        <p>Certaines réductions dépendent de la région. Les titres-services en sont un exemple : l’avantage a évolué différemment selon les régions, et il faut vérifier le régime de l’année des dépenses. Ne recopiez pas une règle d’une autre région.</p>
+      </article>
+
+      <article class="card section">
+        <h2>Réductions courantes</h2>
+        <ul class="steps">
+          <li><strong>Épargne-pension.</strong> Une réduction peut s’appliquer dans la limite annuelle. L’attestation de l’organisme fait foi. Le plafond de base et le plafond majoré n’offrent pas le même pourcentage.</li>
+          <li><strong>Titres-services.</strong> Vérifiez si votre région accorde encore une réduction pour l’année concernée, et le nombre de titres pris en compte.</li>
+          <li><strong>Garde d’enfants.</strong> Des frais de garde peuvent ouvrir une réduction, sous conditions d’âge, de structure et de plafond.</li>
+          <li><strong>Dons.</strong> Un reçu de l’institution agréée est nécessaire, avec un minimum souvent exigé.</li>
+          <li><strong>Protection juridique.</strong> Certaines primes d’assurance protection juridique peuvent ouvrir une réduction, dans la limite prévue.</li>
+        </ul>
+        <p>Pour l’épargne-pension, le plafond de base et le plafond majoré n’ouvrent pas le même pourcentage. Verser un peu plus que le plafond de base peut réduire l’avantage tant que le plafond majoré n’est pas atteint. Vérifiez le montant de l’année sur l’attestation, pas sur un ancien courrier.</p>
+      </article>
+
+      <article class="card section">
+        <h2>Check-list avant validation</h2>
+        <ul class="check-list" id="checks-be"></ul>
+        <div class="duo">
+          <aside class="callout callout-pieges">
+            <h3>Pièges à éviter</h3>
+            <ul>
+              <li>Valider une proposition sans ouvrir le détail des fiches.</li>
+              <li>Appliquer une réduction de titres-services d’une autre région, ou d’une année antérieure.</li>
+              <li>Déclarer l’épargne-pension au plafond majoré sans avoir réellement versé ce montant.</li>
+              <li>Oublier qu’un dirigeant d’entreprise ou un conjoint aidant n’a pas le même forfait qu’un salarié.</li>
+              <li>Laisser passer le délai Tax-on-web en pensant que la proposition se valide toute seule dans tous les cas.</li>
+            </ul>
+          </aside>
+          <aside class="callout callout-check">
+            <h3>Points à vérifier / valider avant d'agir</h3>
+            <ol>
+              <li>Contrôlez chaque fiche dans MyMinfin.</li>
+              <li>Confirmez domicile, région et personnes à charge.</li>
+              <li>Comparez forfait et frais réels, justificatifs à l’appui.</li>
+              <li>Vérifiez épargne-pension, garde, dons et règles régionales de l’année.</li>
+              <li>Validez dans le délai, puis suivez l’avertissement-extrait de rôle.</li>
+            </ol>
+            <p class="help">Si la déclaration mêle activité indépendante, bien immobilier ou situation familiale complexe, faites confirmer le dossier par le SPF Finances ou un conseiller fiscal.</p>
+          </aside>
+        </div>
+      </article>
+    </section>
+
+    <section class="section card">
+      <h2>Calendrier fiscal annuel</h2>
+      <table class="table">
+        <thead><tr><th>Moment</th><th>France</th><th>Belgique</th></tr></thead>
+        <tbody>
+          <tr><td>Janvier à mars</td><td>Rassembler bulletins, attestations et reçus</td><td>Recevoir les fiches et ouvrir MyMinfin</td></tr>
+          <tr><td>Avril à juin</td><td>Déclaration en ligne, dates selon le département</td><td>Contrôler la proposition et préparer Tax-on-web</td></tr>
+          <tr><td>Juin à juillet</td><td>Dernières dates limites, puis avis</td><td>Dépôt de la déclaration, délai selon le mode</td></tr>
+          <tr><td>Été</td><td>Avis d’imposition et solde éventuel</td><td>Suivi du traitement</td></tr>
+          <tr><td>Automne</td><td>Ajuster le prélèvement à la source si besoin</td><td>Avertissement-extrait de rôle selon le calendrier</td></tr>
+        </tbody>
+      </table>
+      <p class="help">Ce calendrier est un repère. Les dates officielles priment.</p>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/site.js"></script>
+  <script src="/membre/impots.js"></script>
+</body>
+</html>

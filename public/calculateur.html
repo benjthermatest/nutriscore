@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Calculateur de budget et reste à vivre — ClairBudget</title>
+  <meta name="description" content="Calculateur gratuit : revenus nets et charges fixes pour estimer le reste à vivre, la répartition 50/30/20 et le taux d’épargne, sans connexion bancaire.">
+  <meta property="og:title" content="Calculateur de reste à vivre — ClairBudget">
+  <meta property="og:description" content="Estimez votre reste à vivre et votre taux d’épargne, sans connexion bancaire.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:image" content="/og.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/css/styles.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+</head>
+<body>
+  <div id="site-header"></div>
+  <main class="wrap">
+    <section class="hero">
+      <span class="badge">Mis à jour régulièrement</span>
+      <p class="eyebrow">Outil gratuit</p>
+      <h1>Calculateur de budget et de reste à vivre</h1>
+      <p class="lead">Saisissez vos revenus nets et vos charges fixes. Le calcul se fait dans votre navigateur, sans connexion bancaire et sans créer de compte.</p>
+    </section>
+
+    <section class="split">
+      <form class="card" id="calc-form">
+        <div class="form-row">
+          <div>
+            <label for="income">Revenus nets mensuels du foyer</label>
+            <input id="income" name="income" inputmode="decimal" required placeholder="Exemple : 2400">
+          </div>
+          <div>
+            <label for="fixed">Charges fixes mensuelles</label>
+            <input id="fixed" name="fixed" inputmode="decimal" required placeholder="Loyer, crédits, assurances, énergie">
+          </div>
+        </div>
+        <label for="variable">Dépenses variables déjà prévues ce mois-ci</label>
+        <input id="variable" name="variable" inputmode="decimal" placeholder="Courses, transports, quotidien">
+        <label for="saved">Montant déjà mis de côté ce mois-ci</label>
+        <input id="saved" name="saved" inputmode="decimal" placeholder="0 si rien n’est encore épargné">
+        <div class="actions">
+          <button class="btn btn-sage" type="submit">Calculer</button>
+        </div>
+        <p class="help">Les montants restent sur cet appareil. Rien n’est envoyé à une banque.</p>
+      </form>
+
+      <div class="card" id="result" hidden>
+        <h2>Votre lecture du mois</h2>
+        <p>Reste à vivre après charges fixes</p>
+        <p class="stat" id="reste">—</p>
+        <p>Taux d’épargne estimé : <strong id="taux">—</strong></p>
+        <div class="bars">
+          <div>Besoins visés, 50 %<div class="bar"><span id="bar-need"></span></div></div>
+          <div>Envies visées, 30 %<div class="bar coral"><span id="bar-want"></span></div></div>
+          <div>Épargne visée, 20 %<div class="bar navy"><span id="bar-save"></span></div></div>
+        </div>
+        <div id="alerts"></div>
+      </div>
+    </section>
+
+    <section class="section card">
+      <h2>Lire le résultat sans se tromper</h2>
+      <p>Le reste à vivre est ce qui demeure après les charges fixes. Il doit encore payer les courses, les transports et les dépenses variables. Un reste positif ne veut pas dire que le mois est tenable si les charges annuelles n’ont pas été lissées. En France comme en Belgique, un loyer, une énergie et des assurances déjà prélevés ne doivent pas être ressaisis dans les dépenses variables.</p>
+      <div class="duo">
+        <aside class="callout callout-pieges">
+          <h3>Pièges à éviter</h3>
+          <ul>
+            <li>Saisir le salaire brut au lieu du net réellement versé.</li>
+            <li>Oublier un crédit, une pension ou un prélèvement d’impôt dans les charges fixes.</li>
+            <li>Compter deux fois une dépense, une fois en charge fixe et une fois en variable.</li>
+            <li>Prendre le 50/30/20 du calculateur pour une obligation, alors que c’est un repère.</li>
+          </ul>
+        </aside>
+        <aside class="callout callout-check">
+          <h3>Points à vérifier / valider avant d'agir</h3>
+          <ol>
+            <li>Reprenez le dernier relevé et le dernier bulletin.</li>
+            <li>Séparez charges fixes, dépenses variables et épargne déjà faite.</li>
+            <li>Ajoutez une provision pour les charges annuelles.</li>
+            <li>Si le reste à vivre est trop juste, traitez d’abord une charge fixe.</li>
+          </ol>
+          <p class="help">Si le calcul montre un défaut de paiement, parlez-en à votre banque et, selon le pays, à un point conseil budget ou à un service de médiation de dettes.</p>
+        </aside>
+      </div>
+    </section>
+  </main>
+  <div id="site-footer"></div>
+  <script src="/js/site.js"></script>
+  <script src="/js/calculateur.js"></script>
+</body>
+</html>
